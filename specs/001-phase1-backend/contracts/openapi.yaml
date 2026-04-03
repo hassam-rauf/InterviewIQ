@@ -1,0 +1,1874 @@
+openapi: 3.1.0
+info:
+  title: InterviewIQ Phase 1 Backend API
+  description: |
+    Session-based deterministic backend for InterviewIQ — Universal AI Interview Coach.
+    Zero-LLM architecture: all intelligence lives in ChatGPT, backend handles structure and control.
+  version: 1.0.0
+  contact:
+    name: InterviewIQ Team
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+  - url: https://interviewiq-api.fly.dev/api/v1
+    description: Production
+
+tags:
+  - name: Auth
+    description: Registration and authentication
+  - name: Users
+    description: User profile, onboarding, and resume
+  - name: Content
+    description: Pre-stored tech domain content
+  - name: Interviews
+    description: Interview session lifecycle
+  - name: Practice
+    description: Daily practice challenges
+  - name: Progress
+    description: Progress tracking, skill radar, achievements
+  - name: Leaderboard
+    description: Global and weekly rankings
+  - name: Access
+    description: Tier checking and plan listing
+  - name: Admin
+    description: Content and feature management (admin only)
+
+paths:
+  # ── AUTH ──────────────────────────────────────────────
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation error
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login and get access token
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ── USERS ─────────────────────────────────────────────
+  /users/{user_id}:
+    get:
+      tags: [Users]
+      summary: Get user profile
+      operationId: getUser
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Users]
+      summary: Update user profile
+      operationId: updateUser
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateRequest'
+      responses:
+        '200':
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /users/onboard:
+    post:
+      tags: [Users]
+      summary: Complete onboarding (set field, goal, level)
+      operationId: onboardUser
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardRequest'
+      responses:
+        '200':
+          description: Onboarding complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          description: Validation error
+
+  /users/{user_id}/resume:
+    post:
+      tags: [Users]
+      summary: Upload resume text
+      operationId: uploadResume
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResumeUploadRequest'
+      responses:
+        '200':
+          description: Resume parsed and stored
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    get:
+      tags: [Users]
+      summary: Get parsed resume data
+      operationId: getResume
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Resume data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: No resume uploaded
+
+  # ── CONTENT ───────────────────────────────────────────
+  /content/domains:
+    get:
+      tags: [Content]
+      summary: List available pre-stored domains
+      operationId: listDomains
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Domain list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DomainSummary'
+
+  /content/domains/{domain_id}:
+    get:
+      tags: [Content]
+      summary: Get domain detail
+      operationId: getDomain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Domain detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DomainDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /content/domains/{domain_id}/concepts:
+    get:
+      tags: [Content]
+      summary: Get concepts for a domain
+      operationId: getDomainConcepts
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Concept list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Concept'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /content/domains/{domain_id}/questions:
+    get:
+      tags: [Content]
+      summary: Get MCQ questions for a domain
+      operationId: getDomainQuestions
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Question list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Question'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /content/domains/{domain_id}/tips:
+    get:
+      tags: [Content]
+      summary: Get interview tips for a domain
+      operationId: getDomainTips
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Tips list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tip'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /content/search:
+    get:
+      tags: [Content]
+      summary: Search across all pre-stored content
+      operationId: searchContent
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 2
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SearchResult'
+
+  # ── INTERVIEWS ────────────────────────────────────────
+  /interviews:
+    post:
+      tags: [Interviews]
+      summary: Start a new interview session
+      operationId: createInterview
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInterviewRequest'
+      responses:
+        '201':
+          description: Session created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterviewResponse'
+        '409':
+          description: Active session already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded (free tier)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /interviews/{interview_id}:
+    get:
+      tags: [Interviews]
+      summary: Get interview session details
+      operationId: getInterview
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Interview details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterviewResponse'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /interviews/{interview_id}/answers:
+    post:
+      tags: [Interviews]
+      summary: Submit an answer to current interview
+      operationId: submitAnswer
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitAnswerRequest'
+      responses:
+        '201':
+          description: Answer recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerResponse'
+        '400':
+          description: Session not active
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /interviews/{interview_id}/complete:
+    put:
+      tags: [Interviews]
+      summary: Complete an interview session
+      operationId: completeInterview
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Session completed with summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterviewCompletionResponse'
+        '400':
+          description: Session not active
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /interviews/{interview_id}/debrief:
+    get:
+      tags: [Interviews]
+      summary: Get interview debrief
+      operationId: getDebrief
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Debrief data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebriefResponse'
+        '400':
+          description: Session not completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /interviews/{interview_id}/replay:
+    get:
+      tags: [Interviews]
+      summary: Full Q&A replay with annotations
+      operationId: getReplay
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Full replay data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayResponse'
+
+  /interviews/{interview_id}/difficulty:
+    get:
+      tags: [Interviews]
+      summary: Get current adaptive difficulty level
+      operationId: getDifficulty
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Current difficulty
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DifficultyResponse'
+
+  # ── PRACTICE ──────────────────────────────────────────
+  /practice/daily/{user_id}:
+    get:
+      tags: [Practice]
+      summary: Get daily practice challenge (3 questions)
+      operationId: getDailyChallenge
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Daily challenge questions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyChallengeResponse'
+
+  /practice/daily/{user_id}/submit:
+    post:
+      tags: [Practice]
+      summary: Submit daily practice answers
+      operationId: submitDailyPractice
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DailySubmitRequest'
+      responses:
+        '200':
+          description: Results with streak update
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyResultResponse'
+
+  # ── PROGRESS ──────────────────────────────────────────
+  /progress/{user_id}:
+    get:
+      tags: [Progress]
+      summary: Get overall progress stats
+      operationId: getProgress
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Progress summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressResponse'
+
+  /progress/{user_id}/skill-radar:
+    get:
+      tags: [Progress]
+      summary: Get skill scores per topic
+      operationId: getSkillRadar
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Skill radar data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillRadarResponse'
+
+  /progress/{user_id}/history:
+    get:
+      tags: [Progress]
+      summary: Get interview history (paginated)
+      operationId: getHistory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: domain
+          in: query
+          schema:
+            type: string
+        - name: mode
+          in: query
+          schema:
+            type: string
+            enum: [stress, friendly]
+        - name: sort_by
+          in: query
+          schema:
+            type: string
+            default: started_at
+            enum: [started_at, score, domain]
+        - name: order
+          in: query
+          schema:
+            type: string
+            default: desc
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: Paginated interview history
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoryResponse'
+
+  /progress/{user_id}/achievements:
+    get:
+      tags: [Progress]
+      summary: Get earned achievement badges
+      operationId: getAchievements
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Achievement list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Achievement'
+
+  /progress/{user_id}/readiness:
+    get:
+      tags: [Progress]
+      summary: Get readiness score with recommendations
+      operationId: getReadiness
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Readiness score
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
+
+  /progress/{user_id}/next-steps:
+    get:
+      tags: [Progress]
+      summary: Get personalized next steps
+      operationId: getNextSteps
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Next steps recommendations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextStepsResponse'
+
+  # ── LEADERBOARD ───────────────────────────────────────
+  /leaderboard:
+    get:
+      tags: [Leaderboard]
+      summary: Get global leaderboard
+      operationId: getGlobalLeaderboard
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: field
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ranked leaderboard
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaderboardResponse'
+
+  /leaderboard/weekly:
+    get:
+      tags: [Leaderboard]
+      summary: Get weekly leaderboard (resets Monday)
+      operationId: getWeeklyLeaderboard
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Weekly ranked leaderboard
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaderboardResponse'
+
+  # ── ACCESS CONTROL ────────────────────────────────────
+  /access/check:
+    get:
+      tags: [Access]
+      summary: Check current user tier and limits
+      operationId: checkAccess
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User access info
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessCheckResponse'
+
+  /access/plans:
+    get:
+      tags: [Access]
+      summary: List available subscription plans
+      operationId: listPlans
+      responses:
+        '200':
+          description: Plan list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlanResponse'
+
+  # ── ADMIN ─────────────────────────────────────────────
+  /admin/domains:
+    get:
+      tags: [Admin]
+      summary: List all domains (admin)
+      operationId: adminListDomains
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Domain list
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Admin]
+      summary: Create domain
+      operationId: adminCreateDomain
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminDomainRequest'
+      responses:
+        '201':
+          description: Domain created
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/domains/{domain_id}:
+    put:
+      tags: [Admin]
+      summary: Update domain
+      operationId: adminUpdateDomain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Domain updated
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Admin]
+      summary: Soft-delete domain
+      operationId: adminDeleteDomain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Domain soft-deleted
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/concepts:
+    get:
+      tags: [Admin]
+      summary: List all concepts (admin)
+      operationId: adminListConcepts
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Concept list
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Admin]
+      summary: Create concept
+      operationId: adminCreateConcept
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Concept created
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/concepts/{concept_id}:
+    put:
+      tags: [Admin]
+      summary: Update concept
+      operationId: adminUpdateConcept
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: concept_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Concept updated
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Admin]
+      summary: Delete concept
+      operationId: adminDeleteConcept
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: concept_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Concept deleted
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/questions:
+    get:
+      tags: [Admin]
+      summary: List all questions (admin)
+      operationId: adminListQuestions
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Question list
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Admin]
+      summary: Create question
+      operationId: adminCreateQuestion
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Question created
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/questions/{question_id}:
+    put:
+      tags: [Admin]
+      summary: Update question
+      operationId: adminUpdateQuestion
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: question_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Question updated
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Admin]
+      summary: Delete question
+      operationId: adminDeleteQuestion
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: question_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Question deleted
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/features:
+    get:
+      tags: [Admin]
+      summary: List feature flags
+      operationId: adminListFeatures
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Feature flag list
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/features/{feature_id}:
+    put:
+      tags: [Admin]
+      summary: Toggle feature flag
+      operationId: adminToggleFeature
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: feature_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Feature flag updated
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/analytics:
+    get:
+      tags: [Admin]
+      summary: Get platform analytics
+      operationId: adminGetAnalytics
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Analytics data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsResponse'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid authentication token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    # ── Common ──
+    ErrorResponse:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+        page_size:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer
+
+    # ── Auth ──
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          default: bearer
+
+    # ── Users ──
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        field:
+          type: string
+          nullable: true
+        goal:
+          type: string
+          nullable: true
+        level:
+          type: string
+          nullable: true
+        tier:
+          type: string
+          enum: [free, premium, pro]
+        role:
+          type: string
+          enum: [user, admin]
+        created_at:
+          type: string
+          format: date-time
+
+    UserUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        field:
+          type: string
+        goal:
+          type: string
+        level:
+          type: string
+
+    OnboardRequest:
+      type: object
+      required: [field, goal, level]
+      properties:
+        field:
+          type: string
+        goal:
+          type: string
+          enum: [interview_prep, exam_prep, skill_assessment, career_switch]
+        level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+
+    ResumeUploadRequest:
+      type: object
+      required: [raw_text]
+      properties:
+        raw_text:
+          type: string
+          minLength: 1
+
+    ResumeResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        raw_text:
+          type: string
+        parsed_skills:
+          type: array
+          items:
+            type: string
+        parsed_experience:
+          type: array
+          items:
+            type: object
+        parsed_education:
+          type: array
+          items:
+            type: object
+        target_roles:
+          type: array
+          items:
+            type: string
+        uploaded_at:
+          type: string
+          format: date-time
+
+    # ── Content ──
+    DomainSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        concept_count:
+          type: integer
+        question_count:
+          type: integer
+        tip_count:
+          type: integer
+        tier_required:
+          type: string
+          enum: [free, premium]
+
+    DomainDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        concepts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Concept'
+        question_count:
+          type: integer
+        tip_count:
+          type: integer
+
+    Concept:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        explanation:
+          type: string
+        code_example:
+          type: string
+          nullable: true
+        interview_relevance:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+
+    Question:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        correct_answer:
+          type: integer
+          description: Index of correct option
+        explanation:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        sub_skill:
+          type: string
+
+    Tip:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+
+    SearchResult:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [concept, question, tip]
+        domain_id:
+          type: string
+        title:
+          type: string
+        snippet:
+          type: string
+
+    # ── Interviews ──
+    CreateInterviewRequest:
+      type: object
+      required: [domain, mode, goal_type]
+      properties:
+        domain:
+          type: string
+        mode:
+          type: string
+          enum: [stress, friendly]
+        company:
+          type: string
+          nullable: true
+          enum: [google, amazon, meta, startup]
+        personality:
+          type: string
+          nullable: true
+          enum: [hr, technical, faang]
+        goal_type:
+          type: string
+          enum: [interview_prep, exam_prep, skill_assessment, career_switch]
+        feedback_enabled:
+          type: boolean
+          default: true
+        resume_based:
+          type: boolean
+          default: false
+
+    InterviewResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        domain:
+          type: string
+        mode:
+          type: string
+        company:
+          type: string
+          nullable: true
+        personality:
+          type: string
+          nullable: true
+        goal_type:
+          type: string
+        difficulty_level:
+          type: string
+        feedback_enabled:
+          type: boolean
+        resume_based:
+          type: boolean
+        status:
+          type: string
+          enum: [active, completed, abandoned, closed]
+        score:
+          type: integer
+          nullable: true
+        question_count:
+          type: integer
+        started_at:
+          type: string
+          format: date-time
+
+    SubmitAnswerRequest:
+      type: object
+      required: [question_text, answer_text, question_number]
+      properties:
+        question_text:
+          type: string
+        answer_text:
+          type: string
+          minLength: 1
+        question_number:
+          type: integer
+          minimum: 1
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+          description: Client-provided score (from ChatGPT) for open-ended answers
+        score_source:
+          type: string
+          enum: [client, backend]
+          default: client
+        feedback:
+          type: object
+          nullable: true
+          properties:
+            strengths:
+              type: array
+              items:
+                type: string
+            improvements:
+              type: array
+              items:
+                type: string
+            ideal_answer:
+              type: string
+        sub_skill:
+          type: string
+          nullable: true
+        star_coverage:
+          type: object
+          nullable: true
+          properties:
+            situation:
+              type: boolean
+            task:
+              type: boolean
+            action:
+              type: boolean
+            result:
+              type: boolean
+
+    AnswerResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        interview_id:
+          type: integer
+        question_number:
+          type: integer
+        score:
+          type: integer
+          nullable: true
+        score_source:
+          type: string
+        difficulty_at_time:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    InterviewCompletionResponse:
+      type: object
+      properties:
+        interview_id:
+          type: integer
+        status:
+          type: string
+        total_score:
+          type: integer
+        question_count:
+          type: integer
+        strengths:
+          type: array
+          items:
+            type: string
+        weaknesses:
+          type: array
+          items:
+            type: string
+        new_achievements:
+          type: array
+          items:
+            type: string
+
+    DebriefResponse:
+      type: object
+      properties:
+        interview_id:
+          type: integer
+        domain:
+          type: string
+        mode:
+          type: string
+        total_score:
+          type: integer
+        question_count:
+          type: integer
+        strengths:
+          type: array
+          items:
+            type: string
+        weaknesses:
+          type: array
+          items:
+            type: string
+        per_answer:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnswerBreakdown'
+        recommendations:
+          type: array
+          items:
+            type: string
+
+    AnswerBreakdown:
+      type: object
+      properties:
+        question_number:
+          type: integer
+        question_text:
+          type: string
+        answer_text:
+          type: string
+        score:
+          type: integer
+          nullable: true
+        feedback:
+          type: object
+          nullable: true
+        sub_skill:
+          type: string
+          nullable: true
+
+    ReplayResponse:
+      type: object
+      properties:
+        interview_id:
+          type: integer
+        domain:
+          type: string
+        mode:
+          type: string
+        total_score:
+          type: integer
+        started_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReplayAnswer'
+
+    ReplayAnswer:
+      type: object
+      properties:
+        question_number:
+          type: integer
+        question_text:
+          type: string
+        answer_text:
+          type: string
+        score:
+          type: integer
+          nullable: true
+        score_source:
+          type: string
+        feedback:
+          type: object
+          nullable: true
+        difficulty_at_time:
+          type: string
+        sub_skill:
+          type: string
+          nullable: true
+        star_coverage:
+          type: object
+          nullable: true
+
+    DifficultyResponse:
+      type: object
+      properties:
+        interview_id:
+          type: integer
+        current_difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        answers_since_last_change:
+          type: integer
+
+    # ── Practice ──
+    DailyChallengeResponse:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+        already_completed:
+          type: boolean
+
+    DailySubmitRequest:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: array
+          items:
+            type: object
+            required: [question_id, selected_answer]
+            properties:
+              question_id:
+                type: string
+              selected_answer:
+                type: integer
+
+    DailyResultResponse:
+      type: object
+      properties:
+        correct_count:
+          type: integer
+        total:
+          type: integer
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              question_id:
+                type: string
+              correct:
+                type: boolean
+              correct_answer:
+                type: integer
+              explanation:
+                type: string
+        streak:
+          type: object
+          properties:
+            current:
+              type: integer
+            longest:
+              type: integer
+
+    # ── Progress ──
+    ProgressResponse:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        current_streak:
+          type: integer
+        longest_streak:
+          type: integer
+        total_interviews:
+          type: integer
+        completed_interviews:
+          type: integer
+        average_score:
+          type: number
+          format: float
+        total_answers:
+          type: integer
+        badges_earned:
+          type: integer
+
+    SkillRadarResponse:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        skills:
+          type: array
+          items:
+            type: object
+            properties:
+              skill_name:
+                type: string
+              score:
+                type: integer
+              interviews_count:
+                type: integer
+              last_updated:
+                type: string
+                format: date-time
+
+    HistoryResponse:
+      type: object
+      properties:
+        interviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/InterviewResponse'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    Achievement:
+      type: object
+      properties:
+        badge_name:
+          type: string
+        earned_at:
+          type: string
+          format: date-time
+
+    ReadinessResponse:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        readiness_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        goal:
+          type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+
+    NextStepsResponse:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        focus_area:
+          type: string
+        reason:
+          type: string
+        actions:
+          type: array
+          items:
+            type: string
+        estimated_improvement:
+          type: string
+
+    # ── Leaderboard ──
+    LeaderboardResponse:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            type: object
+            properties:
+              rank:
+                type: integer
+              initials:
+                type: string
+              field:
+                type: string
+              total_score:
+                type: integer
+              interviews_completed:
+                type: integer
+              streak_days:
+                type: integer
+              badges_count:
+                type: integer
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    # ── Access ──
+    AccessCheckResponse:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        tier:
+          type: string
+          enum: [free, premium, pro]
+        limits:
+          type: object
+          properties:
+            interviews_per_hour:
+              type: integer
+            domains_accessible:
+              type: integer
+            premium_features:
+              type: boolean
+
+    PlanResponse:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+
+    # ── Admin ──
+    AdminDomainRequest:
+      type: object
+      required: [id, name, description]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        tier_required:
+          type: string
+          enum: [free, premium]
+
+    AnalyticsResponse:
+      type: object
+      properties:
+        active_users:
+          type: integer
+        total_users:
+          type: integer
+        popular_domains:
+          type: array
+          items:
+            type: object
+            properties:
+              domain:
+                type: string
+              interview_count:
+                type: integer
+        interviews_today:
+          type: integer
+        average_score:
+          type: number
+        conversion_rate:
+          type: number
+          description: Free to premium conversion percentage

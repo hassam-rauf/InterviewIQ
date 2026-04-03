@@ -1,0 +1,32 @@
+[
+  {
+    "id": "js-tip1",
+    "title": "Think Out Loud",
+    "content": "Always verbalize your thought process during JavaScript interviews. Explain your approach before writing code. Interviewers value communication and problem-solving skills as much as the final answer.",
+    "category": "communication"
+  },
+  {
+    "id": "js-tip2",
+    "title": "Know Your Fundamentals",
+    "content": "Master closures, prototypes, the event loop, and 'this' binding. These are the four pillars of JavaScript interviews. Most advanced questions build on these concepts.",
+    "category": "preparation"
+  },
+  {
+    "id": "js-tip3",
+    "title": "Practice with Real Problems",
+    "content": "Solve problems using array methods (map, filter, reduce), Promises, and ES6+ features. Avoid using for loops when a declarative approach works — it shows modern JavaScript fluency.",
+    "category": "practice"
+  },
+  {
+    "id": "js-tip4",
+    "title": "Handle Edge Cases",
+    "content": "Always consider edge cases: null/undefined inputs, empty arrays, type coercion. Showing awareness of edge cases demonstrates production-readiness.",
+    "category": "problem-solving"
+  },
+  {
+    "id": "js-tip5",
+    "title": "Understand Async Patterns",
+    "content": "Be comfortable with callbacks, Promises, and async/await. Know when to use Promise.all() vs Promise.allSettled(). Understanding async error handling is crucial.",
+    "category": "technical"
+  }
+]

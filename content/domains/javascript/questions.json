@@ -1,0 +1,117 @@
+[
+  {
+    "id": "js-q1",
+    "text": "What will be the output of: console.log(typeof null)?",
+    "options": ["null", "undefined", "object", "boolean"],
+    "correct_answer": 2,
+    "explanation": "typeof null returns 'object' due to a historical bug in JavaScript that was never fixed for backward compatibility.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.types"
+  },
+  {
+    "id": "js-q2",
+    "text": "Which method creates a new array with the results of calling a function on every element?",
+    "options": ["forEach()", "map()", "filter()", "reduce()"],
+    "correct_answer": 1,
+    "explanation": "map() creates a new array by applying a function to each element. forEach() doesn't return a new array.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.arrays"
+  },
+  {
+    "id": "js-q3",
+    "text": "What is a closure in JavaScript?",
+    "options": [
+      "A function that closes the browser window",
+      "A function with access to its outer scope's variables after the outer function returns",
+      "A method to close database connections",
+      "A way to prevent variable hoisting"
+    ],
+    "correct_answer": 1,
+    "explanation": "A closure is a function that retains access to variables from its lexical scope even after the outer function has finished executing.",
+    "difficulty": "medium",
+    "sub_skill": "javascript.closures"
+  },
+  {
+    "id": "js-q4",
+    "text": "What is the output of: console.log(1 + '2' + 3)?",
+    "options": ["6", "123", "15", "NaN"],
+    "correct_answer": 1,
+    "explanation": "JavaScript performs left-to-right evaluation. 1 + '2' becomes '12' (string concatenation), then '12' + 3 becomes '123'.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.coercion"
+  },
+  {
+    "id": "js-q5",
+    "text": "Which statement about Promises is FALSE?",
+    "options": [
+      "A Promise can be in pending, fulfilled, or rejected state",
+      "Promise.all() rejects if any promise rejects",
+      "A fulfilled Promise can change to rejected state",
+      "Promises are microtasks in the event loop"
+    ],
+    "correct_answer": 2,
+    "explanation": "Once a Promise is settled (fulfilled or rejected), its state cannot change. This is a fundamental property of Promises.",
+    "difficulty": "medium",
+    "sub_skill": "javascript.promises"
+  },
+  {
+    "id": "js-q6",
+    "text": "What does the 'use strict' directive do?",
+    "options": [
+      "Makes JavaScript run faster",
+      "Enables strict type checking like TypeScript",
+      "Prevents certain actions and throws more errors for unsafe operations",
+      "Enables ES6+ features in older browsers"
+    ],
+    "correct_answer": 2,
+    "explanation": "'use strict' eliminates some JavaScript silent errors, prevents certain syntax likely to be defined in future ECMAScript versions, and disables confusing features.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.fundamentals"
+  },
+  {
+    "id": "js-q7",
+    "text": "In the event loop, which queue has higher priority?",
+    "options": ["Macrotask queue", "Microtask queue", "They have equal priority", "Callback queue"],
+    "correct_answer": 1,
+    "explanation": "Microtasks (Promises, queueMicrotask) are processed before macrotasks (setTimeout, setInterval) after each task completes.",
+    "difficulty": "hard",
+    "sub_skill": "javascript.event-loop"
+  },
+  {
+    "id": "js-q8",
+    "text": "What is the difference between == and ===?",
+    "options": [
+      "No difference, they are interchangeable",
+      "== checks value only, === checks value and type",
+      "=== checks value only, == checks value and type",
+      "== is for strings, === is for numbers"
+    ],
+    "correct_answer": 1,
+    "explanation": "== performs type coercion before comparison, while === (strict equality) compares both value and type without coercion.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.operators"
+  },
+  {
+    "id": "js-q9",
+    "text": "What does Object.freeze() do?",
+    "options": [
+      "Deletes all properties of an object",
+      "Prevents adding, removing, or modifying properties of an object",
+      "Creates a deep copy of an object",
+      "Converts an object to a string"
+    ],
+    "correct_answer": 1,
+    "explanation": "Object.freeze() makes an object immutable at the top level. Note: it's a shallow freeze — nested objects can still be modified.",
+    "difficulty": "medium",
+    "sub_skill": "javascript.objects"
+  },
+  {
+    "id": "js-q10",
+    "text": "What is the output of: [...new Set([1,2,2,3,3,3])]?",
+    "options": ["[1,2,3]", "[1,2,2,3,3,3]", "[3,2,1]", "Error"],
+    "correct_answer": 0,
+    "explanation": "Set removes duplicate values. Spreading the Set back into an array gives [1,2,3].",
+    "difficulty": "easy",
+    "sub_skill": "javascript.collections"
+  }
+]
