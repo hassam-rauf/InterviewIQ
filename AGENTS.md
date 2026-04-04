@@ -665,11 +665,11 @@ Creating a new skill?             → skill-creator-pro
 - [x] Freemium gate is functional
 
 ### Phase 2
-- [ ] Maximum 2 hybrid features (LLM Assessment + Adaptive Path)
-- [ ] Features are premium-gated
-- [ ] Features are user-initiated
-- [ ] Architecture clearly separated (`/premium/` routes)
-- [ ] Cost tracking implemented
+- [x] Maximum 2 hybrid features (LLM Assessment + Adaptive Path)
+- [x] Features are premium-gated
+- [x] Features are user-initiated
+- [x] Architecture clearly separated (`/premium/` routes)
+- [x] Cost tracking implemented
 
 ### Phase 3
 - [ ] Next.js web app with full dashboard
@@ -1214,7 +1214,7 @@ Layer 3 — Mode (dynamic, from user choice):
 
 ---
 
-### Step 5: Feature 3 — Phase 2 Hybrid Premium [NOT STARTED]
+### Step 5: Feature 3 — Phase 2 Hybrid Premium [DONE]
 
 **What we build:** 2 premium-gated LLM-powered features.
 
@@ -1552,7 +1552,7 @@ lib/
 | 2 | Phase 1 Backend | **Done** | 50+ endpoints, 60 tests, zero-LLM validated |
 | 3 | Content Creation | **Done** | 7 domains, 70 concepts, 140 questions, 35 tips, 4 company profiles |
 | 4 | Phase 1 ChatGPT App | **Done** | 3-layer persona, OpenAPI actions, manifest, 5 skill modes |
-| 5 | Phase 2 Hybrid | **Not Started** | — |
+| 5 | Phase 2 Hybrid | **Done** | 2 LLM features, Pro-gated, 9 tests, cost tracking |
 | 6 | Phase 3 Web App | **Not Started** | — |
 | 7 | Documentation | **Not Started** | — |
 | 8 | Final Validation | **Not Started** | — |

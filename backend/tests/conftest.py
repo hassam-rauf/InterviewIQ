@@ -105,3 +105,24 @@ async def premium_user(db_session: AsyncSession) -> User:
 async def premium_headers(premium_user: User) -> dict[str, str]:
     token = create_access_token(premium_user.id, premium_user.role, premium_user.tier)
     return {"Authorization": f"Bearer {token}"}
+
+
+@pytest_asyncio.fixture
+async def pro_user(db_session: AsyncSession) -> User:
+    user = User(
+        name="Pro User",
+        email="pro@example.com",
+        password_hash=hash_password("propass123"),
+        tier="pro",
+        role="user",
+    )
+    db_session.add(user)
+    await db_session.commit()
+    await db_session.refresh(user)
+    return user
+
+
+@pytest_asyncio.fixture
+async def pro_headers(pro_user: User) -> dict[str, str]:
+    token = create_access_token(pro_user.id, pro_user.role, pro_user.tier)
+    return {"Authorization": f"Bearer {token}"}

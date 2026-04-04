@@ -20,8 +20,22 @@ from app.routers import (
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from app.database import Base, engine
+    from app.models.database import (  # noqa: F401 — ensure models are registered
+        Achievement,
+        FeatureFlag,
+        Interview,
+        InterviewAnswer,
+        LeaderboardScore,
+        User,
+        UserResume,
+        UserSkill,
+        UserStreak,
+    )
     from app.services.content import load_content
 
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
     load_content()
     yield
 
