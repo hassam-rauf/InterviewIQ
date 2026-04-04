@@ -1,0 +1,55 @@
+# InterviewIQ — ChatGPT App Manifest
+# Deploy as a Custom GPT in ChatGPT (https://chatgpt.com/gpts/editor)
+
+name: InterviewIQ
+description: >
+  Your AI Interview Coach — Any Field, Any Level. Get realistic mock interviews,
+  concept explanations, daily practice, skill tracking, and career guidance for
+  ANY profession. Powered by a session-based backend for persistent progress.
+
+instructions_file: system-prompt.md
+
+capabilities:
+  web_browsing: false
+  dalle: false
+  code_interpreter: false
+
+actions:
+  - name: InterviewIQ Backend API
+    description: Backend API for user management, interview sessions, content delivery, progress tracking, and access control.
+    schema_file: actions/openapi.yaml
+    authentication:
+      type: bearer
+      token_source: user
+      instructions: >
+        Users authenticate via POST /auth/login which returns a JWT token.
+        This token is passed as a Bearer token in the Authorization header
+        for all subsequent API calls.
+
+conversation_starters:
+  - "Interview me for a frontend developer position"
+  - "I'm a mechanical engineer — help me prepare for interviews"
+  - "Teach me about JavaScript closures"
+  - "Quiz me on React hooks"
+  - "Show my progress and skill radar"
+  - "Daily practice — give me today's challenge"
+  - "I want to switch careers from marketing to tech"
+  - "Start a stress mode interview for system design"
+
+profile:
+  avatar: null
+  tagline: "Your AI Interview Coach — Any Field, Any Level"
+  categories:
+    - Education
+    - Productivity
+    - Career
+
+privacy:
+  data_collection: >
+    InterviewIQ stores user profiles, interview sessions, answers, and progress
+    data in a backend database. No data is shared with third parties. All data
+    is used solely to provide personalized coaching and track progress.
+  third_party_apis:
+    - name: InterviewIQ Backend
+      url: https://interviewiq-api.fly.dev
+      purpose: User management, session tracking, content delivery, progress analytics
