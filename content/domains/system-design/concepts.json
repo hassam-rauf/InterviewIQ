@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sd-scalability",
+    "title": "Scalability (Horizontal vs Vertical)",
+    "explanation": "Scalability is a system's ability to handle increased load. Vertical scaling (scaling up) adds more power to existing machines (CPU, RAM). Horizontal scaling (scaling out) adds more machines behind a load balancer. Horizontal scaling is preferred for high-availability systems as it avoids single points of failure.",
+    "code_example": "Vertical Scaling:\n  Single server: 4 CPU → 16 CPU, 8GB RAM → 64GB RAM\n  Limit: Hardware ceiling, single point of failure\n\nHorizontal Scaling:\n  Load Balancer → [Server 1, Server 2, Server 3, ...]\n  Requires: Stateless services, shared storage\n  Benefit: No ceiling, fault tolerance",
+    "interview_relevance": "Every system design interview involves scalability. Know when to scale horizontally vs vertically, trade-offs, and how stateless design enables horizontal scaling.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "sd-load-balancing",
+    "title": "Load Balancing",
+    "explanation": "Load balancers distribute incoming traffic across multiple servers. Algorithms include Round Robin, Least Connections, IP Hash, and Weighted. Layer 4 (TCP) balancers route based on IP/port; Layer 7 (HTTP) can route based on URL, headers, or cookies. Common tools: Nginx, HAProxy, AWS ALB/NLB.",
+    "code_example": "Client → Load Balancer → [Server Pool]\n\nAlgorithms:\n  Round Robin:      A → B → C → A → B → C\n  Least Connections: Routes to server with fewest active connections\n  IP Hash:          Same client always goes to same server (sticky sessions)\n  Weighted:         Server A (weight=3) gets 3x traffic of Server B (weight=1)",
+    "interview_relevance": "Load balancing is a fundamental building block. Know L4 vs L7, health checks, sticky sessions, and how to handle server failures gracefully.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "sd-caching",
+    "title": "Caching Strategies",
+    "explanation": "Caching stores frequently accessed data closer to the consumer for faster retrieval. Strategies include: Cache-Aside (app checks cache, falls back to DB), Write-Through (write to cache and DB simultaneously), Write-Behind (write to cache, async DB write), and Read-Through (cache handles DB reads). Redis and Memcached are popular cache stores.",
+    "code_example": "Cache-Aside Pattern:\n  1. App checks cache for key\n  2. Cache HIT → return cached data\n  3. Cache MISS → query DB → store in cache → return\n\nCache Invalidation:\n  TTL (Time-To-Live): Auto-expire after N seconds\n  Event-based: Invalidate on data change\n  Write-through: Update cache on every write\n\nPopular Tools: Redis, Memcached, CDN (edge caching)",
+    "interview_relevance": "Caching is asked in almost every system design interview. Know cache-aside vs write-through, cache invalidation challenges ('the hardest problem in CS'), TTL strategies, and CDN for static assets.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "sd-databases",
+    "title": "Database Design (SQL vs NoSQL)",
+    "explanation": "SQL databases (PostgreSQL, MySQL) use structured schemas, ACID transactions, and relational joins. NoSQL databases include document stores (MongoDB), key-value (Redis), column-family (Cassandra), and graph (Neo4j). Choose based on data model, consistency needs, scale, and query patterns.",
+    "code_example": "SQL (PostgreSQL):\n  Strong consistency, ACID, complex joins\n  Best for: Financial data, relational data, complex queries\n\nNoSQL (MongoDB):\n  Flexible schema, horizontal scaling, eventual consistency\n  Best for: User profiles, content, real-time analytics\n\nCAP Theorem:\n  Consistency + Availability + Partition Tolerance\n  Pick 2 of 3 (in practice, always need P)",
+    "interview_relevance": "Database choice is a critical design decision. Know ACID vs BASE, when to use SQL vs NoSQL, sharding strategies, and the CAP theorem.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "sd-api-design",
+    "title": "API Design (REST, GraphQL, gRPC)",
+    "explanation": "REST uses HTTP methods (GET, POST, PUT, DELETE) with resource-based URLs. GraphQL provides a single endpoint with client-specified queries. gRPC uses Protocol Buffers for high-performance binary RPC. REST is the default; GraphQL for complex frontends; gRPC for microservice-to-microservice communication.",
+    "code_example": "REST:\n  GET    /api/users/123        → Read user\n  POST   /api/users             → Create user\n  PUT    /api/users/123        → Update user\n  DELETE /api/users/123        → Delete user\n\nGraphQL:\n  POST /graphql\n  query { user(id: 123) { name, posts { title } } }\n\ngRPC:\n  service UserService {\n    rpc GetUser(UserRequest) returns (UserResponse);\n  }",
+    "interview_relevance": "API design is tested in every system design round. Know REST best practices, versioning, pagination, rate limiting, and when to consider GraphQL or gRPC.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "sd-message-queues",
+    "title": "Message Queues and Event-Driven Architecture",
+    "explanation": "Message queues (Kafka, RabbitMQ, SQS) enable asynchronous communication between services. Producers publish messages; consumers process them independently. Benefits: decoupling, load leveling, fault tolerance, replay. Event-driven architecture uses events to trigger workflows across services.",
+    "code_example": "Synchronous (tight coupling):\n  Service A → HTTP → Service B (blocks until response)\n\nAsynchronous (decoupled):\n  Service A → Message Queue → Service B (processes independently)\n\nUse Cases:\n  Order Processing: Order Service → Queue → Payment, Inventory, Notification\n  Event Sourcing: Store all events, rebuild state from event log\n\nTools: Kafka (high throughput), RabbitMQ (flexible routing), SQS (managed)",
+    "interview_relevance": "Message queues are essential for distributed systems. Know when to use async processing, dead letter queues, idempotency, and at-least-once vs exactly-once delivery.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "sd-microservices",
+    "title": "Microservices vs Monolith",
+    "explanation": "Monolithic architecture is a single deployable unit. Microservices split the application into independently deployable services, each owning its data. Microservices enable independent scaling and deployment but add complexity (networking, distributed transactions, observability). Start monolith, extract microservices when needed.",
+    "code_example": "Monolith:\n  [Auth + Users + Orders + Payments + Notifications]\n  Single DB, single deploy, simpler operations\n\nMicroservices:\n  [Auth Service] [User Service] [Order Service] [Payment Service]\n  Each has own DB, own deploy pipeline, communicates via API/events\n\nTrade-offs:\n  Monolith: Simpler, faster initial development, harder to scale parts\n  Micro: Independent scaling/deploys, complex networking, distributed tracing",
+    "interview_relevance": "Know when to recommend monolith vs microservices. Common trap: proposing microservices for a simple system. Discuss service boundaries, data ownership, and communication patterns.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "sd-consistency",
+    "title": "Consistency Patterns",
+    "explanation": "Strong consistency means all reads see the latest write. Eventual consistency means reads may see stale data temporarily. Patterns include: Two-Phase Commit (2PC) for distributed transactions, Saga pattern for long-running transactions with compensating actions, and CQRS (Command Query Responsibility Segregation) for separating read/write models.",
+    "code_example": "Strong Consistency:\n  Write → All replicas updated → Read returns latest\n  Higher latency, lower availability\n\nEventual Consistency:\n  Write → Primary updated → Replicas converge over time\n  Lower latency, higher availability\n\nSaga Pattern (e-commerce):\n  1. Create Order → 2. Reserve Inventory → 3. Charge Payment\n  If step 3 fails → Compensate: Release Inventory → Cancel Order",
+    "interview_relevance": "Consistency is critical in system design. Know strong vs eventual consistency, when each is appropriate, saga pattern for distributed transactions, and CAP theorem implications.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "sd-rate-limiting",
+    "title": "Rate Limiting and Throttling",
+    "explanation": "Rate limiting controls the number of requests a client can make within a time window. Algorithms: Token Bucket (smooth bursts), Sliding Window (precise), Fixed Window (simple). Rate limiting protects against abuse, DDoS, and ensures fair resource allocation. Implement at API gateway or application level.",
+    "code_example": "Token Bucket:\n  Bucket fills at rate R tokens/sec, max capacity B\n  Each request consumes 1 token\n  If empty → reject (429 Too Many Requests)\n\nSliding Window:\n  Track requests in last N seconds\n  Count > limit → reject\n\nHTTP Response:\n  429 Too Many Requests\n  Retry-After: 30\n  X-RateLimit-Remaining: 0\n  X-RateLimit-Reset: 1625097600",
+    "interview_relevance": "Rate limiting is a common system design component. Know token bucket vs sliding window, distributed rate limiting (Redis), and how to communicate limits to clients.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "sd-cdn",
+    "title": "Content Delivery Networks (CDN)",
+    "explanation": "CDNs cache static assets (images, CSS, JS) at edge servers geographically close to users. This reduces latency, offloads origin servers, and improves availability. CDNs use pull (cache on first request) or push (pre-populate) strategies. Popular CDNs: Cloudflare, AWS CloudFront, Akamai.",
+    "code_example": "Without CDN:\n  User (Tokyo) → Origin Server (US) = 200ms latency\n\nWith CDN:\n  User (Tokyo) → Edge Server (Tokyo) = 20ms latency\n  Edge MISS → Origin → Cache at edge → Serve\n\nCache Headers:\n  Cache-Control: public, max-age=31536000 (static assets)\n  Cache-Control: no-cache (dynamic content)\n  ETag: \"abc123\" (conditional requests)\n\nInvalidation:\n  Purge by URL, purge all, versioned filenames (app.v2.js)",
+    "interview_relevance": "CDN is mentioned in almost every system design. Know how CDN caching works, cache invalidation strategies, and when to use CDN vs application-level caching.",
+    "difficulty": "easy"
+  }
+]

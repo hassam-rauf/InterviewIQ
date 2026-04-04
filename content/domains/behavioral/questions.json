@@ -1,0 +1,182 @@
+[
+  {
+    "id": "beh-q1",
+    "text": "What does the 'S' in the STAR method stand for?",
+    "options": ["Solution", "Situation", "Strategy", "Summary"],
+    "correct_answer": 1,
+    "explanation": "S = Situation: Set the context by describing the background, circumstances, and relevant details. This helps the interviewer understand the environment you were operating in.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.star-method"
+  },
+  {
+    "id": "beh-q2",
+    "text": "Which is the BEST way to describe your role in a team project?",
+    "options": ["'We built a great product'", "'I specifically designed the API layer and mentored two junior developers on testing'", "'The team did everything together equally'", "'My manager assigned me tasks and I completed them'"],
+    "correct_answer": 1,
+    "explanation": "Be specific about YOUR contribution. Use 'I' to describe your actions while acknowledging the team. Vague 'we' statements don't tell interviewers what you personally contributed.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.communication"
+  },
+  {
+    "id": "beh-q3",
+    "text": "When discussing a failure in an interview, which approach is BEST?",
+    "options": ["Blame external factors to protect your image", "Choose a small failure that didn't really matter", "Share a genuine failure, take responsibility, and explain what you learned and changed", "Say you've never failed at anything important"],
+    "correct_answer": 2,
+    "explanation": "Genuine accountability + lessons learned shows maturity. Interviewers see through fake failures ('I work too hard') and blame-shifting. The recovery story matters more than the failure itself.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.failure"
+  },
+  {
+    "id": "beh-q4",
+    "text": "What is the recommended length for a behavioral interview answer?",
+    "options": ["30 seconds", "1-2 minutes using STAR structure", "5-10 minutes with full detail", "As long as needed"],
+    "correct_answer": 1,
+    "explanation": "1-2 minutes is the sweet spot. Shorter answers lack depth; longer answers lose the interviewer's attention. Use STAR to keep answers structured and concise. The interviewer will ask follow-ups if they want more.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.communication"
+  },
+  {
+    "id": "beh-q5",
+    "text": "Which Amazon Leadership Principle is about making decisions with 70% of information?",
+    "options": ["Customer Obsession", "Bias for Action", "Dive Deep", "Deliver Results"],
+    "correct_answer": 1,
+    "explanation": "Bias for Action: Speed matters in business. Many decisions are reversible and don't need extensive study. Amazon values calculated risk-taking — acting with 70% information is better than waiting for 90%.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.amazon-lps"
+  },
+  {
+    "id": "beh-q6",
+    "text": "How should you handle a question about a conflict with your manager?",
+    "options": ["Say you've never disagreed with a manager", "Describe the disagreement respectfully, show you listened, explain how you reached resolution", "Criticize the manager's decision-making", "Say you always defer to authority"],
+    "correct_answer": 1,
+    "explanation": "Show that you can disagree professionally: present your perspective with data, listen to their reasoning, and commit to the decision once made. Never badmouth previous managers.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.conflict"
+  },
+  {
+    "id": "beh-q7",
+    "text": "What makes a result in the STAR method strong?",
+    "options": ["Saying 'it went well'", "Quantifiable outcomes: metrics, percentages, time saved, revenue impact", "Describing how you felt about the outcome", "Mentioning that your manager was pleased"],
+    "correct_answer": 1,
+    "explanation": "Quantifiable results are compelling: 'reduced load time by 40%', 'saved 10 hours/week', 'increased conversion by 15%'. If you don't have exact numbers, provide honest estimates.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.star-method"
+  },
+  {
+    "id": "beh-q8",
+    "text": "How many STAR stories should you prepare before a behavioral interview?",
+    "options": ["1-2 stories", "3-4 stories", "8-10 diverse stories covering different themes", "20+ stories for every possible question"],
+    "correct_answer": 2,
+    "explanation": "8-10 stories covering leadership, conflict, failure, teamwork, ambiguity, customer focus, innovation, and tight deadlines. Each story can be adapted for multiple questions with different emphasis.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.preparation"
+  },
+  {
+    "id": "beh-q9",
+    "text": "Which is an example of 'Ownership' (Amazon LP)?",
+    "options": ["Doing only what's in your job description", "Fixing a production bug in another team's service because it affected customers, then helping them prevent recurrence", "Escalating every issue to management", "Focusing only on your assigned tasks"],
+    "correct_answer": 1,
+    "explanation": "Ownership means thinking beyond your team's boundaries. Owners never say 'that's not my job.' They act on behalf of the entire company and think long-term, not just about their own domain.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.amazon-lps"
+  },
+  {
+    "id": "beh-q10",
+    "text": "What is the best approach when you don't have a perfect story for a behavioral question?",
+    "options": ["Make up a story", "Say 'I haven't experienced that'", "Adapt a related story and be transparent about the connection", "Skip the question"],
+    "correct_answer": 2,
+    "explanation": "It's okay to adapt: 'I haven't faced that exact situation, but here's a similar experience that demonstrates the same skill...' Being honest while still providing a relevant example shows integrity and flexibility.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.communication"
+  },
+  {
+    "id": "beh-q11",
+    "text": "What is 'Disagree and Commit'?",
+    "options": ["Silently disagreeing but doing the work", "Expressing your disagreement respectfully, then fully committing to the team's decision once made", "Committing to disagree permanently", "A negotiation tactic"],
+    "correct_answer": 1,
+    "explanation": "Disagree and Commit (Amazon LP) means voicing your concerns with conviction backed by data, but once a decision is made, committing fully without passive-aggressive undermining.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.amazon-lps"
+  },
+  {
+    "id": "beh-q12",
+    "text": "Which is the WORST way to answer 'What's your biggest weakness?'",
+    "options": ["Describing a genuine area for improvement with steps you're taking", "'I'm a perfectionist' or 'I work too hard'", "Mentioning a skill gap you're actively addressing", "Being honest about a non-critical weakness"],
+    "correct_answer": 1,
+    "explanation": "Disguised strengths ('I work too hard', 'I'm a perfectionist') are transparent and show lack of self-awareness. Instead, share a genuine weakness and demonstrate what you're doing to improve.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.self-awareness"
+  },
+  {
+    "id": "beh-q13",
+    "text": "How should you demonstrate 'Customer Obsession' in an answer?",
+    "options": ["Mention that you like customers", "Describe a specific decision where you prioritized customer impact, backed by data", "Say you always put customers first", "Talk about customer service experience"],
+    "correct_answer": 1,
+    "explanation": "Show, don't tell. Describe a concrete situation where customer needs influenced your technical or product decision. Include what data you used and the measurable customer impact.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.customer-focus"
+  },
+  {
+    "id": "beh-q14",
+    "text": "What is the Eisenhower Matrix used for?",
+    "options": ["Project management methodology", "Prioritizing tasks by urgency and importance into four quadrants", "A leadership framework", "A decision-making algorithm"],
+    "correct_answer": 1,
+    "explanation": "The Eisenhower Matrix categorizes tasks: Urgent+Important (do first), Important+Not Urgent (schedule), Urgent+Not Important (delegate), Neither (eliminate). Useful for prioritization behavioral questions.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.prioritization"
+  },
+  {
+    "id": "beh-q15",
+    "text": "How do you show 'Bias for Action' without being reckless?",
+    "options": ["Always act immediately without thinking", "Make reversible decisions quickly, invest more time in irreversible ones, and always have a rollback plan", "Move fast and break things", "Follow your gut feeling"],
+    "correct_answer": 1,
+    "explanation": "Distinguish between one-way doors (irreversible, needs careful analysis) and two-way doors (reversible, can decide quickly). Most decisions are two-way doors — act with 70% information and course-correct.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.decision-making"
+  },
+  {
+    "id": "beh-q16",
+    "text": "What makes a good follow-up question to ask the interviewer?",
+    "options": ["'How much does this role pay?'", "A question showing genuine curiosity about team challenges, culture, or technical decisions", "'What's the work-life balance like?'", "'Did I get the job?'"],
+    "correct_answer": 1,
+    "explanation": "Ask about team dynamics, current technical challenges, what success looks like in 6 months, or how the team makes decisions. This shows engagement and helps you evaluate the role.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.preparation"
+  },
+  {
+    "id": "beh-q17",
+    "text": "How should you handle a question about something you haven't done (e.g., 'led a team of 50')?",
+    "options": ["Lie about your experience", "Say 'I haven't done that' and stop", "Acknowledge the gap, share a scaled-down but relevant example, and explain how you'd approach the larger version", "Change the subject"],
+    "correct_answer": 2,
+    "explanation": "Honesty + transfer: 'I haven't led 50 people, but I led a team of 8 through a similar challenge. Here's what I'd scale differently with a larger team...' This shows self-awareness and strategic thinking.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.communication"
+  },
+  {
+    "id": "beh-q18",
+    "text": "What is the purpose of the 'Action' component in STAR?",
+    "options": ["To describe the team's actions", "To detail the specific steps YOU took and decisions YOU made", "To list action items for the future", "To describe the company's actions"],
+    "correct_answer": 1,
+    "explanation": "The Action component should detail YOUR specific contributions: what you decided, what steps you took, how you influenced others. This is the most important part — it reveals your capabilities.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.star-method"
+  },
+  {
+    "id": "beh-q19",
+    "text": "Which demonstrates 'Dive Deep' (Amazon LP)?",
+    "options": ["Staying high-level in all discussions", "Investigating root cause of a recurring bug by analyzing logs, metrics, and code instead of just applying a quick fix", "Delegating investigation to others", "Reading documentation"],
+    "correct_answer": 1,
+    "explanation": "Dive Deep means leaders operate at all levels, stay connected to details, and audit frequently. It's about going beyond surface-level understanding to find root causes and systemic issues.",
+    "difficulty": "medium",
+    "sub_skill": "behavioral.amazon-lps"
+  },
+  {
+    "id": "beh-q20",
+    "text": "What is the most effective way to prepare for company-specific behavioral interviews?",
+    "options": ["Memorize generic answers", "Map your STAR stories to the company's specific values/leadership principles", "Read the company's Wikipedia page", "Ask friends who work there for questions"],
+    "correct_answer": 1,
+    "explanation": "Map each company value to at least one personal story. For Amazon: one story per LP you expect. For Google: stories showing collaboration, technical leadership, and cognitive ability. Tailored answers score higher.",
+    "difficulty": "easy",
+    "sub_skill": "behavioral.preparation"
+  }
+]

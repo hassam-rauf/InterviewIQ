@@ -1,0 +1,82 @@
+[
+  {
+    "id": "css-box-model",
+    "title": "Box Model",
+    "explanation": "Every HTML element is a rectangular box consisting of content, padding, border, and margin. The box-sizing property controls how width/height are calculated: content-box (default, excludes padding/border) vs border-box (includes padding/border). Understanding the box model is fundamental to CSS layout.",
+    "code_example": "/* border-box makes sizing predictable */\n* {\n  box-sizing: border-box;\n}\n\n.card {\n  width: 300px;       /* Total width including padding + border */\n  padding: 20px;\n  border: 1px solid #ccc;\n  margin: 10px;       /* Space outside the box */\n}",
+    "interview_relevance": "The box model is the most fundamental CSS concept. Nearly every CSS interview starts with this question. Know the difference between content-box and border-box.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "css-flexbox",
+    "title": "Flexbox Layout",
+    "explanation": "Flexbox is a one-dimensional layout system for arranging items in rows or columns. The flex container controls alignment (justify-content, align-items) and distribution (flex-grow, flex-shrink, flex-basis). It simplifies centering, equal-height columns, and responsive layouts.",
+    "code_example": ".container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n\n.item {\n  flex: 1;            /* Grow equally */\n}\n\n.item-fixed {\n  flex: 0 0 200px;    /* Don't grow, don't shrink, 200px wide */\n}",
+    "interview_relevance": "Flexbox is essential for modern CSS layouts. Interviewers frequently ask candidates to build layouts using Flexbox. Know justify-content, align-items, and flex shorthand.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "css-grid",
+    "title": "CSS Grid Layout",
+    "explanation": "CSS Grid is a two-dimensional layout system for creating complex page layouts with rows and columns simultaneously. Key features include grid-template-columns/rows, fr units, grid-area for named regions, auto-fill/auto-fit for responsive grids, and minmax() for flexible sizing.",
+    "code_example": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 20px;\n}\n\n.layout {\n  display: grid;\n  grid-template-areas:\n    'header header'\n    'sidebar main'\n    'footer footer';\n  grid-template-columns: 250px 1fr;\n}",
+    "interview_relevance": "CSS Grid is the modern standard for page layouts. Interviewers test when to use Grid vs Flexbox, responsive grid patterns, and named grid areas.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "css-specificity",
+    "title": "Specificity and Cascade",
+    "explanation": "CSS specificity determines which styles apply when multiple rules target the same element. The hierarchy (from lowest to highest): element selectors (0,0,1), class/attribute selectors (0,1,0), ID selectors (1,0,0), inline styles, and !important. The cascade also considers source order and origin.",
+    "code_example": "/* Specificity: 0,0,1 */\np { color: blue; }\n\n/* Specificity: 0,1,0 — wins over element */\n.text { color: red; }\n\n/* Specificity: 1,0,0 — wins over class */\n#title { color: green; }\n\n/* Specificity: 0,1,1 */\np.text { color: purple; }",
+    "interview_relevance": "Specificity is a classic CSS interview topic. Be ready to calculate specificity values and explain why certain styles override others. A fundamental debugging skill.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "css-positioning",
+    "title": "Positioning",
+    "explanation": "CSS position property controls how elements are placed in the document flow. static (default, normal flow), relative (offset from normal position), absolute (positioned relative to nearest positioned ancestor), fixed (relative to viewport), and sticky (switches between relative and fixed based on scroll).",
+    "code_example": ".parent {\n  position: relative;     /* Creates positioning context */\n}\n\n.tooltip {\n  position: absolute;     /* Positioned within .parent */\n  top: 100%;\n  left: 0;\n}\n\n.navbar {\n  position: sticky;       /* Sticks on scroll */\n  top: 0;\n  z-index: 100;\n}",
+    "interview_relevance": "Positioning is fundamental and commonly tested. Know the difference between all five values, stacking context (z-index), and when to use each positioning type.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "css-responsive",
+    "title": "Responsive Design",
+    "explanation": "Responsive design adapts layouts to different screen sizes using media queries, flexible units (%, vw, vh, rem, em), and modern CSS features (clamp(), min(), max()). Mobile-first approach writes base styles for small screens and adds media queries for larger screens.",
+    "code_example": "/* Mobile-first base styles */\n.container {\n  padding: 1rem;\n  font-size: clamp(14px, 2vw, 18px);\n}\n\n/* Tablet and up */\n@media (min-width: 768px) {\n  .container { padding: 2rem; }\n  .grid { grid-template-columns: 1fr 1fr; }\n}\n\n/* Desktop */\n@media (min-width: 1024px) {\n  .grid { grid-template-columns: repeat(3, 1fr); }\n}",
+    "interview_relevance": "Responsive design is a must-know skill. Interviewers expect knowledge of mobile-first approach, breakpoints, fluid typography, and modern CSS functions.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "css-animations",
+    "title": "Transitions and Animations",
+    "explanation": "CSS transitions animate property changes between states (hover, focus, class toggle). CSS animations use @keyframes for complex multi-step animations. Key properties: transition (shorthand), animation-name, animation-duration, animation-timing-function, and transform for GPU-accelerated animations.",
+    "code_example": "/* Transition on hover */\n.button {\n  background: blue;\n  transition: background 0.3s ease, transform 0.2s;\n}\n.button:hover {\n  background: darkblue;\n  transform: scale(1.05);\n}\n\n/* Keyframe animation */\n@keyframes fadeIn {\n  from { opacity: 0; transform: translateY(20px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n.card { animation: fadeIn 0.5s ease-out; }",
+    "interview_relevance": "Animation knowledge shows polish and UX awareness. Know which properties are GPU-accelerated (transform, opacity) vs CPU-heavy (width, height, top).",
+    "difficulty": "medium"
+  },
+  {
+    "id": "css-variables",
+    "title": "CSS Custom Properties (Variables)",
+    "explanation": "CSS custom properties (--variable-name) enable reusable values that cascade through the DOM. Unlike preprocessor variables, they are live and can be changed at runtime with JavaScript. They support inheritance, fallback values, and scoping to specific selectors.",
+    "code_example": ":root {\n  --primary: #3b82f6;\n  --spacing: 16px;\n  --radius: 8px;\n}\n\n.card {\n  background: var(--primary);\n  padding: var(--spacing);\n  border-radius: var(--radius);\n}\n\n/* Theme switching */\n[data-theme='dark'] {\n  --primary: #60a5fa;\n}",
+    "interview_relevance": "CSS variables are modern and practical. Interviewers test understanding of theming, runtime changes, and the difference between CSS variables and Sass/Less variables.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "css-pseudo",
+    "title": "Pseudo-Classes and Pseudo-Elements",
+    "explanation": "Pseudo-classes (:hover, :focus, :nth-child, :not) select elements based on state or position. Pseudo-elements (::before, ::after, ::placeholder) create virtual elements for styling. They reduce the need for extra HTML markup and enable decorative effects.",
+    "code_example": "/* Pseudo-classes */\n.link:hover { color: blue; }\n.input:focus { outline: 2px solid blue; }\nli:nth-child(odd) { background: #f5f5f5; }\n.item:not(:last-child) { border-bottom: 1px solid #ddd; }\n\n/* Pseudo-elements */\n.required::after {\n  content: '*';\n  color: red;\n}",
+    "interview_relevance": "Pseudo-selectors test CSS depth. Know the difference between :nth-child and :nth-of-type, single vs double colon syntax, and practical use cases for ::before/::after.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "css-modern",
+    "title": "Modern CSS Features",
+    "explanation": "Modern CSS includes container queries (@container), CSS nesting, the :has() parent selector, subgrid, cascade layers (@layer), and logical properties (inline/block instead of left/right). These features reduce the need for JavaScript and CSS preprocessors.",
+    "code_example": "/* Container queries */\n.card-container {\n  container-type: inline-size;\n}\n@container (min-width: 400px) {\n  .card { display: flex; }\n}\n\n/* :has() parent selector */\n.form-group:has(:invalid) {\n  border-color: red;\n}\n\n/* CSS nesting */\n.nav {\n  & a {\n    color: blue;\n    &:hover { color: darkblue; }\n  }\n}",
+    "interview_relevance": "Knowing cutting-edge CSS features shows you stay current. Container queries and :has() are especially impressive to interviewers as they solve long-standing CSS limitations.",
+    "difficulty": "hard"
+  }
+]

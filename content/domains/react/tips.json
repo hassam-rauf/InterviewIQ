@@ -1,0 +1,32 @@
+[
+  {
+    "id": "react-tip1",
+    "title": "Think in Components",
+    "content": "Break every UI into a component tree before coding. Identify which components need state vs which are presentational. This top-down decomposition is exactly what interviewers want to see during system design and live coding rounds.",
+    "category": "preparation"
+  },
+  {
+    "id": "react-tip2",
+    "title": "Master Hooks Deeply",
+    "content": "Know useState, useEffect, useContext, useRef, useMemo, and useCallback inside out. Be ready to write a custom hook from scratch (useDebounce, useFetch, useOnClickOutside). Hooks are the core of modern React interviews.",
+    "category": "technical"
+  },
+  {
+    "id": "react-tip3",
+    "title": "Explain Rendering Behavior",
+    "content": "Understand what triggers re-renders, how React batches state updates, and why immutability matters. Be able to explain why code re-renders unexpectedly and how to fix it. This separates junior from senior React developers.",
+    "category": "technical"
+  },
+  {
+    "id": "react-tip4",
+    "title": "Know State Management Trade-offs",
+    "content": "Be ready to compare Context API, Redux, Zustand, and React Query. Explain when each is appropriate. Don't say 'Redux for everything' — show you understand the complexity vs simplicity trade-off for different app sizes.",
+    "category": "problem-solving"
+  },
+  {
+    "id": "react-tip5",
+    "title": "Build Projects, Not Just Tutorials",
+    "content": "Build at least one non-trivial project with data fetching, routing, forms, and error handling. Interviewers can tell the difference between tutorial knowledge and hands-on experience. Reference your projects when answering.",
+    "category": "communication"
+  }
+]

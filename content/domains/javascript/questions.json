@@ -113,5 +113,95 @@
     "explanation": "Set removes duplicate values. Spreading the Set back into an array gives [1,2,3].",
     "difficulty": "easy",
     "sub_skill": "javascript.collections"
+  },
+  {
+    "id": "js-q11",
+    "text": "What is the difference between 'let' and 'var'?",
+    "options": ["No difference", "let is block-scoped, var is function-scoped", "var is block-scoped, let is function-scoped", "let is faster than var"],
+    "correct_answer": 1,
+    "explanation": "let is block-scoped (limited to the enclosing {}), while var is function-scoped (accessible throughout the entire function). let also has a Temporal Dead Zone.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.scope"
+  },
+  {
+    "id": "js-q12",
+    "text": "What does Array.prototype.reduce() do?",
+    "options": ["Removes elements from an array", "Reduces array to a single value by applying a function to each element with an accumulator", "Reduces array size by filtering", "Creates a smaller copy of the array"],
+    "correct_answer": 1,
+    "explanation": "reduce() executes a reducer function on each element, passing the return value to the next iteration. It accumulates elements into a single output value (sum, object, array, etc.).",
+    "difficulty": "medium",
+    "sub_skill": "javascript.arrays"
+  },
+  {
+    "id": "js-q13",
+    "text": "What is the Temporal Dead Zone (TDZ)?",
+    "options": ["A JavaScript engine optimization", "The period between entering a scope and the let/const declaration being initialized", "A time-related JavaScript API", "A debugging term for slow code"],
+    "correct_answer": 1,
+    "explanation": "The TDZ is the period between entering a block and the let/const variable being initialized. Accessing the variable during TDZ throws a ReferenceError, unlike var which returns undefined.",
+    "difficulty": "medium",
+    "sub_skill": "javascript.scope"
+  },
+  {
+    "id": "js-q14",
+    "text": "What does the spread operator (...) do?",
+    "options": ["Spreads errors across the application", "Expands an iterable into individual elements or copies object properties", "Creates a new variable scope", "Spreads execution across threads"],
+    "correct_answer": 1,
+    "explanation": "The spread operator expands arrays into elements ([...arr]) or copies object properties ({...obj}). It creates shallow copies and is used for merging, cloning, and function argument passing.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.es6"
+  },
+  {
+    "id": "js-q15",
+    "text": "What is the difference between null and undefined?",
+    "options": ["They are identical", "undefined means a variable was declared but not assigned; null is an intentional absence of value", "null is for numbers, undefined is for strings", "undefined is an error state"],
+    "correct_answer": 1,
+    "explanation": "undefined is the default value for uninitialized variables and missing function parameters. null is explicitly assigned to indicate 'no value'. typeof undefined is 'undefined'; typeof null is 'object'.",
+    "difficulty": "easy",
+    "sub_skill": "javascript.types"
+  },
+  {
+    "id": "js-q16",
+    "text": "What is event delegation?",
+    "options": ["Assigning events to a delegate object", "Attaching a single event listener to a parent element to handle events from its children", "Delegating event handling to a web worker", "Removing event listeners"],
+    "correct_answer": 1,
+    "explanation": "Event delegation uses event bubbling — one listener on a parent handles events from all children. It's efficient for dynamic lists and reduces memory usage from multiple listeners.",
+    "difficulty": "medium",
+    "sub_skill": "javascript.dom"
+  },
+  {
+    "id": "js-q17",
+    "text": "What does Promise.all() do when one promise rejects?",
+    "options": ["Ignores the rejection and resolves with the rest", "Immediately rejects with the first rejection reason", "Waits for all promises and returns errors", "Retries the failed promise"],
+    "correct_answer": 1,
+    "explanation": "Promise.all() rejects immediately when any promise rejects, with that rejection reason. Use Promise.allSettled() if you need results from all promises regardless of individual failures.",
+    "difficulty": "medium",
+    "sub_skill": "javascript.promises"
+  },
+  {
+    "id": "js-q18",
+    "text": "What is a WeakMap in JavaScript?",
+    "options": ["A Map with reduced functionality", "A Map where keys must be objects and are held weakly (garbage-collectible)", "A Map with lower memory usage", "A deprecated Map type"],
+    "correct_answer": 1,
+    "explanation": "WeakMap holds weak references to object keys — if no other reference exists, the key-value pair is garbage collected. Keys must be objects. WeakMaps are not iterable. Useful for private data and caching.",
+    "difficulty": "hard",
+    "sub_skill": "javascript.collections"
+  },
+  {
+    "id": "js-q19",
+    "text": "What does 'debouncing' mean in JavaScript?",
+    "options": ["Preventing double-clicks", "Delaying a function call until after a specified time has passed since the last invocation", "Removing event listeners", "Optimizing loop performance"],
+    "correct_answer": 1,
+    "explanation": "Debouncing delays function execution until N milliseconds after the last call. Common for search inputs — wait until the user stops typing before sending a request. Contrast with throttling (max once per interval).",
+    "difficulty": "medium",
+    "sub_skill": "javascript.patterns"
+  },
+  {
+    "id": "js-q20",
+    "text": "What is the purpose of Symbol in JavaScript?",
+    "options": ["To create string constants", "To create unique, immutable identifiers that can be used as object property keys", "To define mathematical symbols", "To replace strings in ES6"],
+    "correct_answer": 1,
+    "explanation": "Symbols are unique, immutable primitive values. They're used as object property keys that won't collide with other keys. Well-known Symbols (Symbol.iterator, Symbol.toPrimitive) customize object behavior.",
+    "difficulty": "hard",
+    "sub_skill": "javascript.types"
   }
 ]

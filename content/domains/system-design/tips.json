@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sd-tip1",
+    "title": "Start with Requirements",
+    "content": "Always begin by clarifying functional and non-functional requirements. Ask about scale (users, requests/sec), data volume, latency requirements, and consistency needs. This shows structured thinking and prevents designing the wrong system.",
+    "category": "communication"
+  },
+  {
+    "id": "sd-tip2",
+    "title": "Design Top-Down, Then Deep-Dive",
+    "content": "Start with a high-level architecture (boxes and arrows), then drill into specific components when asked. Don't jump into database schema or API design before the interviewer sees the big picture. Let them guide which areas to explore.",
+    "category": "preparation"
+  },
+  {
+    "id": "sd-tip3",
+    "title": "Know Your Numbers",
+    "content": "Memorize key estimates: ~1M seconds/day, ~86K seconds/day, SSD read ~100us, network round trip ~1ms, disk seek ~10ms. Back-of-envelope calculations show you can reason about scale. Practice estimating QPS, storage, and bandwidth.",
+    "category": "technical"
+  },
+  {
+    "id": "sd-tip4",
+    "title": "Discuss Trade-offs Explicitly",
+    "content": "Every design decision has trade-offs. State them: 'I chose SQL for strong consistency, but this limits horizontal scaling. If we need to scale reads, we can add read replicas.' Interviewers care more about your reasoning than the specific choice.",
+    "category": "problem-solving"
+  },
+  {
+    "id": "sd-tip5",
+    "title": "Address Failure Scenarios",
+    "content": "Proactively discuss what happens when things fail: server crashes, network partitions, database failures. Mention redundancy, health checks, circuit breakers, and graceful degradation. This distinguishes senior from junior candidates.",
+    "category": "technical"
+  }
+]

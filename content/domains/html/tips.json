@@ -1,0 +1,32 @@
+[
+  {
+    "id": "html-tip1",
+    "title": "Prioritize Semantic Markup",
+    "content": "Always use semantic HTML elements (<header>, <nav>, <main>, <article>, <section>) instead of generic <div> tags. This shows interviewers you understand web standards, accessibility, and SEO. Explain why each tag choice matters.",
+    "category": "preparation"
+  },
+  {
+    "id": "html-tip2",
+    "title": "Know Accessibility Basics",
+    "content": "Demonstrate knowledge of ARIA attributes, proper heading hierarchy (h1-h6), alt text for images, and keyboard navigation. Accessibility is a growing priority at major companies and differentiates candidates.",
+    "category": "technical"
+  },
+  {
+    "id": "html-tip3",
+    "title": "Understand Forms Deeply",
+    "content": "Master HTML form elements, input types (email, number, date, file), built-in validation (required, pattern, min/max), and the difference between GET and POST methods. Form handling is tested in almost every frontend interview.",
+    "category": "technical"
+  },
+  {
+    "id": "html-tip4",
+    "title": "Explain the DOM Clearly",
+    "content": "Be ready to explain the Document Object Model, how browsers parse HTML into a DOM tree, and the difference between DOM manipulation and virtual DOM (React). Draw the tree structure if asked.",
+    "category": "communication"
+  },
+  {
+    "id": "html-tip5",
+    "title": "Performance and Best Practices",
+    "content": "Discuss lazy loading images (loading='lazy'), defer/async for scripts, preload/prefetch for resources, and proper meta viewport for mobile. Performance awareness shows production-level thinking.",
+    "category": "problem-solving"
+  }
+]

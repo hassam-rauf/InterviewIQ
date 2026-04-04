@@ -1,0 +1,23 @@
+{
+  "id": "startup",
+  "name": "Startup",
+  "description": "Practical, hands-on interviews focused on real-world problem solving, full-stack ability, and cultural fit.",
+  "interview_style": "practical_hands_on",
+  "focus_areas": ["full-stack development", "practical problem solving", "system design basics", "cultural fit", "ownership mindset"],
+  "difficulty": "medium",
+  "rounds": [
+    {"type": "phone_screen", "description": "30-45 min technical discussion + light coding", "focus": "practical skills and communication"},
+    {"type": "take_home", "description": "Build a small project in 2-4 hours", "focus": "code quality, architecture decisions, working product"},
+    {"type": "onsite_technical", "description": "1-2 technical rounds discussing take-home + new problems", "focus": "code review, extensions, trade-off discussions"},
+    {"type": "onsite_culture", "description": "1 culture fit round with founders/team", "focus": "ownership, adaptability, passion for the mission"}
+  ],
+  "tips": [
+    "Show you can build things end-to-end — not just solve algorithm puzzles",
+    "Demonstrate ownership mindset: 'I would do X' not 'someone should do X'",
+    "For take-home projects: clean code, README, and one impressive touch > feature completeness",
+    "Ask about the company's biggest technical challenge — show curiosity",
+    "Startups value versatility: highlight experience across frontend, backend, and infrastructure"
+  ],
+  "common_topics": ["REST APIs", "database design", "React/frontend", "deployment", "testing", "debugging production issues"],
+  "culture_values": ["ownership", "speed", "adaptability", "scrappiness", "mission-driven", "wear many hats"]
+}

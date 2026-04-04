@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-04-04",
+  "domains": [
+    {
+      "id": "html",
+      "name": "HTML",
+      "order": 1,
+      "tier": "free",
+      "prerequisites": [],
+      "description": "Semantic HTML, forms, accessibility, DOM, and modern web APIs",
+      "estimated_hours": 4,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "order": 2,
+      "tier": "free",
+      "prerequisites": ["html"],
+      "description": "Box model, Flexbox, Grid, animations, responsive design, and modern CSS",
+      "estimated_hours": 6,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "order": 3,
+      "tier": "free",
+      "prerequisites": ["html"],
+      "description": "Closures, promises, event loop, prototypes, ES6+, and advanced patterns",
+      "estimated_hours": 10,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "order": 4,
+      "tier": "premium",
+      "prerequisites": ["javascript"],
+      "description": "Hooks, state management, virtual DOM, performance, patterns, and Server Components",
+      "estimated_hours": 10,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "order": 5,
+      "tier": "premium",
+      "prerequisites": ["javascript"],
+      "description": "Type system, generics, utility types, mapped types, conditional types, and patterns",
+      "estimated_hours": 8,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    },
+    {
+      "id": "system-design",
+      "name": "System Design",
+      "order": 6,
+      "tier": "premium",
+      "prerequisites": [],
+      "description": "Scalability, databases, caching, load balancing, microservices, and distributed systems",
+      "estimated_hours": 12,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    },
+    {
+      "id": "behavioral",
+      "name": "Behavioral",
+      "order": 7,
+      "tier": "premium",
+      "prerequisites": [],
+      "description": "STAR method, leadership, conflict resolution, failure handling, and company-specific prep",
+      "estimated_hours": 6,
+      "content_count": {"concepts": 10, "questions": 20, "tips": 5}
+    }
+  ],
+  "company_profiles": ["google", "amazon", "meta", "startup"],
+  "total_content": {
+    "domains": 7,
+    "concepts": 70,
+    "questions": 140,
+    "tips": 35,
+    "company_profiles": 4
+  }
+}

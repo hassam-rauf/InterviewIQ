@@ -1,0 +1,23 @@
+{
+  "id": "google",
+  "name": "Google",
+  "description": "Known for rigorous technical interviews with focus on algorithms, system design, and Googleyness.",
+  "interview_style": "structured",
+  "focus_areas": ["algorithms", "data structures", "system design", "behavioral (Googleyness)", "coding proficiency"],
+  "difficulty": "hard",
+  "rounds": [
+    {"type": "phone_screen", "description": "45-min coding on Google Docs or shared editor", "focus": "algorithms"},
+    {"type": "onsite_coding", "description": "2-3 coding rounds with whiteboard or laptop", "focus": "algorithms and data structures"},
+    {"type": "onsite_system_design", "description": "1 system design round for senior+ roles", "focus": "scalable system architecture"},
+    {"type": "onsite_behavioral", "description": "1 Googleyness and Leadership round", "focus": "collaboration, cognitive ability, role-related knowledge"}
+  ],
+  "tips": [
+    "Practice coding on a whiteboard or shared doc — no IDE autocomplete",
+    "Explain your thought process continuously; silence is a red flag",
+    "Google values cognitive ability over memorized solutions — show how you think",
+    "For system design, start with requirements and work top-down",
+    "Googleyness = doing the right thing, effective collaboration, thriving in ambiguity"
+  ],
+  "common_topics": ["graphs", "dynamic programming", "trees", "sorting", "distributed systems", "API design"],
+  "culture_values": ["intellectual humility", "collaborative problem-solving", "data-driven decisions", "10x thinking"]
+}
