@@ -30,6 +30,7 @@ class User(Base):
     field: Mapped[str | None] = mapped_column(String(100), nullable=True)
     goal: Mapped[str | None] = mapped_column(String(50), nullable=True)
     level: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    target_role: Mapped[str | None] = mapped_column(String(100), nullable=True)
     tier: Mapped[str] = mapped_column(String(20), nullable=False, default="free")
     role: Mapped[str] = mapped_column(String(20), nullable=False, default="user")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
@@ -52,7 +53,10 @@ class UserResume(Base):
     parsed_skills: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     parsed_experience: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     parsed_education: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    parsed_projects: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     target_roles: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    custom_sections: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    source: Mapped[str] = mapped_column(String(20), nullable=False, default="upload")
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     user: Mapped["User"] = relationship(back_populates="resume")
@@ -167,3 +171,14 @@ class FeatureFlag(Base):
     enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     tier_required: Mapped[str | None] = mapped_column(String(20), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AIDomainContent(Base):
+    """Cache table for AI-generated domain content (concepts + quiz questions)."""
+    __tablename__ = "ai_domain_content"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    domain_name: Mapped[str] = mapped_column(String(200), nullable=False, unique=True, index=True)
+    concepts: Mapped[dict] = mapped_column(JSON, nullable=False)
+    questions: Mapped[dict] = mapped_column(JSON, nullable=False)
+    generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

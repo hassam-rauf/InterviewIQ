@@ -91,6 +91,21 @@ def get_concepts(domain_id: str) -> list | None:
     return data.get("concepts", [])
 
 
+def get_concepts_preview(domain_id: str) -> list | None:
+    """Return concept titles and difficulty only — no full content. Used for premium domain previews."""
+    data = _content_cache.get(domain_id)
+    if data is None:
+        return None
+    return [
+        {
+            "id": c.get("id", f"{domain_id}-{i}"),
+            "title": c.get("title", ""),
+            "difficulty": c.get("difficulty", "medium"),
+        }
+        for i, c in enumerate(data.get("concepts", []))
+    ]
+
+
 def get_questions(domain_id: str) -> list | None:
     data = _content_cache.get(domain_id)
     if data is None:

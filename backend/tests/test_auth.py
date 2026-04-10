@@ -11,10 +11,8 @@ async def test_register_success(client: AsyncClient):
     })
     assert response.status_code == 201
     data = response.json()
-    assert data["name"] == "John Doe"
-    assert data["email"] == "john@example.com"
-    assert data["tier"] == "free"
-    assert data["role"] == "user"
+    assert "access_token" in data
+    assert data["token_type"] == "bearer"
     assert "password" not in data
     assert "password_hash" not in data
 

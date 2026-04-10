@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.models.enums import (
     Company,
@@ -40,6 +40,7 @@ class UserResponse(BaseModel):
     field: str | None = None
     goal: str | None = None
     level: str | None = None
+    target_role: str | None = None
     tier: Tier
     role: Role
     created_at: datetime
@@ -58,10 +59,20 @@ class OnboardRequest(BaseModel):
     field: str
     goal: GoalType
     level: str = Field(pattern=r"^(beginner|intermediate|advanced)$")
+    target_role: str | None = None
 
 
 class ResumeUploadRequest(BaseModel):
     raw_text: str = Field(min_length=1)
+
+
+class ProfileBuilderRequest(BaseModel):
+    """Structured profile from the Quick Profile Builder."""
+    experience: list[dict] = Field(default_factory=list, description="[{role, company, duration}]")
+    skills: list[str] = Field(default_factory=list)
+    education: list[dict] = Field(default_factory=list, description="[{institution, degree, year}]")
+    projects: list[str] = Field(default_factory=list)
+    custom_sections: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class ResumeResponse(BaseModel):
@@ -71,10 +82,26 @@ class ResumeResponse(BaseModel):
     parsed_skills: list[str] = []
     parsed_experience: list[dict] = []
     parsed_education: list[dict] = []
+    parsed_projects: list[str] = []
     target_roles: list[str] = []
+    custom_sections: dict = {}
+    source: str = "upload"
     uploaded_at: datetime
 
     model_config = {"from_attributes": True}
+
+    @field_validator(
+        "parsed_skills", "parsed_experience", "parsed_education",
+        "parsed_projects", "target_roles", mode="before",
+    )
+    @classmethod
+    def none_to_list(cls, v: object) -> list:
+        return v if v is not None else []
+
+    @field_validator("custom_sections", mode="before")
+    @classmethod
+    def none_to_dict(cls, v: object) -> dict:
+        return v if v is not None else {}
 
 
 # ── Content ──
@@ -342,6 +369,7 @@ class NextStepsResponse(BaseModel):
 # ── Leaderboard ──
 class LeaderboardEntry(BaseModel):
     rank: int
+    display_name: str
     initials: str
     field: str | None
     total_score: int

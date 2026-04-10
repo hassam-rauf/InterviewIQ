@@ -7,6 +7,7 @@ from app.config import settings
 from app.routers import (
     access,
     admin,
+    ai,
     auth,
     content,
     interviews,
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI):
     from app.database import Base, engine
     from app.models.database import (  # noqa: F401 — ensure models are registered
         Achievement,
+        AIDomainContent,
         FeatureFlag,
         Interview,
         InterviewAnswer,
@@ -49,7 +51,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
+    allow_origins=settings.all_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -67,6 +69,7 @@ app.include_router(leaderboard.router, prefix=API_PREFIX)
 app.include_router(access.router, prefix=API_PREFIX)
 app.include_router(admin.router, prefix=API_PREFIX)
 app.include_router(premium.router, prefix=API_PREFIX)
+app.include_router(ai.router, prefix=API_PREFIX)
 
 
 @app.get("/api/v1/health")

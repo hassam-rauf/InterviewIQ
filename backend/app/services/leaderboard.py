@@ -41,6 +41,7 @@ async def get_global_leaderboard(
     for i, (score_entry, name, user_field) in enumerate(rows):
         entries.append({
             "rank": offset + i + 1,
+            "display_name": name,
             "initials": _get_initials(name),
             "field": user_field,
             "total_score": score_entry.total_score,
@@ -90,6 +91,7 @@ async def get_weekly_leaderboard(db: AsyncSession, page: int = 1, page_size: int
     for i, (score_entry, name, user_field) in enumerate(rows):
         entries.append({
             "rank": offset + i + 1,
+            "display_name": name,
             "initials": _get_initials(name),
             "field": user_field,
             "total_score": score_entry.total_score,

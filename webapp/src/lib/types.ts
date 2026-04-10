@@ -23,6 +23,7 @@ export interface User {
   field: string | null;
   goal: string | null;
   level: string | null;
+  target_role: string | null;
   tier: "free" | "premium" | "pro";
   role: "user" | "admin";
   created_at: string;
@@ -32,14 +33,40 @@ export interface OnboardRequest {
   field: string;
   goal: "interview_prep" | "exam_prep" | "skill_assessment" | "career_switch";
   level: "beginner" | "intermediate" | "advanced";
+  target_role?: string;
 }
 
 export interface ResumeData {
+  id: number;
   user_id: number;
+  raw_text: string;
   parsed_skills: string[];
-  parsed_experience: string[];
-  parsed_education: string[];
+  parsed_experience: Record<string, string>[];
+  parsed_education: Record<string, string>[];
+  parsed_projects: string[];
   target_roles: string[];
+  custom_sections: Record<string, string[]>;
+  source: "upload" | "builder";
+  uploaded_at: string;
+}
+
+export interface ProfileBuilderData {
+  experience: { role: string; company: string; duration: string }[];
+  skills: string[];
+  education: { institution: string; degree: string; year: string }[];
+  projects: string[];
+  custom_sections: Record<string, string[]>;
+}
+
+export interface CareerAnalysis {
+  match_score: number;
+  transferable_skills: string[];
+  skill_gaps: string[];
+  strengths_for_role: string[];
+  action_plan: { step: number; title: string; description: string; timeframe: string }[];
+  interview_focus_areas: string[];
+  estimated_readiness: string;
+  summary: string;
 }
 
 // ── Content ──

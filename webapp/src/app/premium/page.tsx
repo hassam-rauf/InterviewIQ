@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { getUserTier, isLoggedIn } from "@/lib/auth";
 import type { Plan } from "@/lib/types";
+import { Sparkles, CheckCircle2, Crown } from "lucide-react";
 
 export default function PremiumPage() {
   const router = useRouter();
@@ -17,59 +18,63 @@ export default function PremiumPage() {
     api.getPlans().then(setPlans).catch(() => {});
   }, [router]);
 
+  const displayPlans = plans.length > 0 ? plans.map(p => ({
+    ...p,
+    highlight: p.name.toLowerCase() === "premium",
+  })) : defaultPlans;
+
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16">
+    <div className="mx-auto max-w-5xl px-4 lg:px-6 py-16">
       <div className="text-center mb-12">
-        <h1 className="text-3xl font-bold mb-3">Upgrade Your Plan</h1>
+        <div className="w-14 h-14 rounded-2xl bg-primary-ghost flex items-center justify-center mx-auto mb-4">
+          <Crown className="w-7 h-7 text-primary" />
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-3">Upgrade Your Plan</h1>
         <p className="text-muted">
           Current tier:{" "}
-          <span className="font-semibold text-primary capitalize">{tier || "free"}</span>
+          <span className="badge badge-primary capitalize">{tier || "free"}</span>
         </p>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-3">
-        {plans.map((p) => {
+        {displayPlans.map((p) => {
           const isCurrent = p.name.toLowerCase() === tier;
           return (
             <div
               key={p.name}
-              className={`card text-center ${isCurrent ? "border-primary ring-2 ring-primary/20" : ""}`}
+              className={`card text-center relative ${
+                p.highlight ? "border-primary ring-2 ring-ring" : ""
+              }`}
             >
-              <h3 className="font-bold text-lg">{p.name}</h3>
-              <p className="text-3xl font-extrabold my-3">{p.price}</p>
-              <ul className="text-sm text-muted space-y-2 mb-6 text-left">
+              {p.highlight && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 badge badge-primary px-3 py-0.5">
+                  <Sparkles className="w-3 h-3 mr-1" />
+                  Popular
+                </span>
+              )}
+              <h3 className="font-bold text-lg mt-2">{p.name}</h3>
+              <p className="text-3xl font-extrabold my-4">{p.price}</p>
+              <ul className="text-sm space-y-2.5 mb-6 text-left">
                 {p.features.map((f) => (
-                  <li key={f}>&bull; {f}</li>
+                  <li key={f} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
+                    <span className="text-muted">{f}</span>
+                  </li>
                 ))}
               </ul>
               {isCurrent ? (
-                <span className="btn-outline w-full cursor-default opacity-60">Current Plan</span>
+                <span className="btn-outline w-full cursor-default opacity-60">
+                  Current Plan
+                </span>
               ) : (
-                <button className="btn-primary w-full">Upgrade</button>
+                <button className={`${p.highlight ? "btn-primary" : "btn-outline"} w-full`}>
+                  Upgrade
+                </button>
               )}
             </div>
           );
         })}
       </div>
-
-      {plans.length === 0 && (
-        <div className="grid gap-6 sm:grid-cols-3">
-          {defaultPlans.map((p) => (
-            <div key={p.name} className={`card text-center ${p.highlight ? "border-primary ring-2 ring-primary/20" : ""}`}>
-              <h3 className="font-bold text-lg">{p.name}</h3>
-              <p className="text-3xl font-extrabold my-3">{p.price}</p>
-              <ul className="text-sm text-muted space-y-2 mb-6 text-left">
-                {p.features.map((f) => (
-                  <li key={f}>&bull; {f}</li>
-                ))}
-              </ul>
-              <button className={p.highlight ? "btn-primary w-full" : "btn-outline w-full"}>
-                {p.name === "Free" ? "Current" : "Upgrade"}
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
@@ -78,19 +83,19 @@ const defaultPlans = [
   {
     name: "Free",
     price: "$0",
-    features: ["3 tech domains", "3 interviews/day", "Basic quizzes", "Progress tracking"],
+    features: ["3 tech domains", "3 interviews/day", "Basic quizzes", "Progress tracking", "AI coaching"],
     highlight: false,
   },
   {
     name: "Premium",
     price: "$9.99/mo",
-    features: ["All 7 tech domains", "Unlimited interviews", "All company modes", "Full analytics"],
+    features: ["All 7 tech domains", "Unlimited interviews", "All company modes", "Full analytics", "Resume-based interviews"],
     highlight: true,
   },
   {
     name: "Pro",
     price: "$19.99/mo",
-    features: ["Everything in Premium", "LLM-graded answers", "Adaptive learning path", "Priority support"],
+    features: ["Everything in Premium", "LLM-graded answers", "Adaptive learning path", "Stress Mode evaluation", "Priority support"],
     highlight: false,
   },
 ];
