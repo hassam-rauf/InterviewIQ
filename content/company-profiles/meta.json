@@ -1,0 +1,23 @@
+{
+  "id": "meta",
+  "name": "Meta",
+  "description": "Fast-paced interviews focused on practical coding, system design, and cultural fit with 'Move Fast' philosophy.",
+  "interview_style": "practical_coding",
+  "focus_areas": ["practical coding", "system design", "behavioral", "product sense", "execution speed"],
+  "difficulty": "hard",
+  "rounds": [
+    {"type": "phone_screen", "description": "45-min coding on CoderPad", "focus": "practical algorithms and clean code"},
+    {"type": "onsite_coding", "description": "2 coding rounds emphasizing real-world problems", "focus": "practical coding, not obscure algorithms"},
+    {"type": "onsite_system_design", "description": "1 system design round", "focus": "design Facebook/Instagram-scale systems"},
+    {"type": "onsite_behavioral", "description": "1 behavioral round", "focus": "move fast, be bold, focus on impact"}
+  ],
+  "tips": [
+    "Meta coding interviews focus on practical problems — not obscure algorithm tricks",
+    "Write clean, working code quickly — execution speed matters",
+    "For system design, think about products you use daily (News Feed, Messenger, Stories)",
+    "Show product intuition — understand WHY features exist, not just HOW to build them",
+    "Move Fast = bias for action with quality; Be Bold = take calculated risks"
+  ],
+  "common_topics": ["arrays", "strings", "graphs", "BFS/DFS", "feed ranking", "real-time messaging", "media delivery"],
+  "culture_values": ["move fast", "be bold", "focus on impact", "be open", "build social value"]
+}

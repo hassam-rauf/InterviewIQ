@@ -1,0 +1,82 @@
+[
+  {
+    "id": "react-jsx",
+    "title": "JSX (JavaScript XML)",
+    "explanation": "JSX is a syntax extension that lets you write HTML-like code in JavaScript. It gets compiled to React.createElement() calls by Babel/SWC. JSX supports expressions in curly braces, conditional rendering, and must return a single root element (or use fragments <>).",
+    "code_example": "function Greeting({ name, isLoggedIn }) {\n  return (\n    <>\n      <h1>Hello, {name}!</h1>\n      {isLoggedIn ? (\n        <p>Welcome back!</p>\n      ) : (\n        <button>Sign In</button>\n      )}\n    </>\n  );\n}",
+    "interview_relevance": "JSX fundamentals are tested at all levels. Know how JSX compiles, the difference between HTML and JSX attributes (className vs class), and conditional rendering patterns.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "react-hooks-state",
+    "title": "useState and State Management",
+    "explanation": "useState is the primary hook for managing local component state. It returns a state variable and a setter function. State updates are batched and asynchronous. For complex state logic, useReducer provides a reducer pattern similar to Redux.",
+    "code_example": "function Counter() {\n  const [count, setCount] = useState(0);\n  const [items, setItems] = useState([]);\n\n  const increment = () => setCount(prev => prev + 1);\n  const addItem = (item) => setItems(prev => [...prev, item]);\n\n  return <button onClick={increment}>Count: {count}</button>;\n}",
+    "interview_relevance": "useState is asked about in every React interview. Know functional updates (prev => prev + 1), state immutability, batching behavior, and when to use useReducer instead.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "react-useeffect",
+    "title": "useEffect and Side Effects",
+    "explanation": "useEffect handles side effects like data fetching, subscriptions, and DOM manipulation. It runs after render and accepts a dependency array to control when it re-runs. An empty array [] means run once on mount. The cleanup function runs before re-execution and on unmount.",
+    "code_example": "function UserProfile({ userId }) {\n  const [user, setUser] = useState(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetch(`/api/users/${userId}`)\n      .then(res => res.json())\n      .then(data => {\n        if (!cancelled) setUser(data);\n      });\n    return () => { cancelled = true; }; // Cleanup\n  }, [userId]);\n\n  return user ? <h1>{user.name}</h1> : <p>Loading...</p>;\n}",
+    "interview_relevance": "useEffect is heavily tested. Know dependency arrays, cleanup functions, stale closure issues, and the difference between useEffect and useLayoutEffect.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "react-virtual-dom",
+    "title": "Virtual DOM and Reconciliation",
+    "explanation": "React maintains a lightweight JavaScript representation of the DOM (Virtual DOM). When state changes, React creates a new virtual DOM tree, diffs it with the previous one (reconciliation), and only updates the actual DOM nodes that changed. This diffing uses a heuristic O(n) algorithm.",
+    "code_example": "// React's reconciliation:\n// 1. State changes → new virtual DOM tree created\n// 2. Diff old vs new virtual DOM (reconciliation)\n// 3. Compute minimal set of DOM operations\n// 4. Batch and apply changes to real DOM\n\n// Keys help React identify which items changed in lists:\n{items.map(item => (\n  <ListItem key={item.id} data={item} />\n))}",
+    "interview_relevance": "Virtual DOM is a core React concept. Explain the diffing algorithm, why keys matter in lists (and why index as key is problematic), and how React batches DOM updates.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "react-context",
+    "title": "Context API",
+    "explanation": "Context provides a way to pass data through the component tree without prop drilling. createContext creates a context, Provider wraps the tree to supply a value, and useContext consumes the nearest Provider value. Context is ideal for themes, auth state, and localization.",
+    "code_example": "const ThemeContext = createContext('light');\n\nfunction App() {\n  const [theme, setTheme] = useState('dark');\n  return (\n    <ThemeContext.Provider value={{ theme, setTheme }}>\n      <Page />\n    </ThemeContext.Provider>\n  );\n}\n\nfunction Button() {\n  const { theme, setTheme } = useContext(ThemeContext);\n  return <button className={theme}>Toggle</button>;\n}",
+    "interview_relevance": "Context API is frequently discussed alongside state management. Know when to use Context vs Redux/Zustand, performance implications (all consumers re-render), and optimization patterns.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "react-memo",
+    "title": "Performance Optimization (memo, useMemo, useCallback)",
+    "explanation": "React.memo prevents re-renders when props haven't changed (shallow comparison). useMemo memoizes expensive computed values. useCallback memoizes function references to prevent unnecessary child re-renders. These are optimization tools — don't use them prematurely.",
+    "code_example": "const ExpensiveList = React.memo(({ items, onSelect }) => {\n  return items.map(item => (\n    <div key={item.id} onClick={() => onSelect(item.id)}>\n      {item.name}\n    </div>\n  ));\n});\n\nfunction Parent() {\n  const [filter, setFilter] = useState('');\n  const filtered = useMemo(() => items.filter(i => i.name.includes(filter)), [items, filter]);\n  const handleSelect = useCallback((id) => { /* ... */ }, []);\n  return <ExpensiveList items={filtered} onSelect={handleSelect} />;\n}",
+    "interview_relevance": "Performance optimization questions are common for mid-senior roles. Know when to use each tool, the cost of memoization itself, and how to profile with React DevTools.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "react-custom-hooks",
+    "title": "Custom Hooks",
+    "explanation": "Custom hooks are functions prefixed with 'use' that encapsulate reusable stateful logic. They can call other hooks and return any value. Custom hooks enable sharing behavior between components without render props or higher-order components.",
+    "code_example": "function useLocalStorage(key, initialValue) {\n  const [value, setValue] = useState(() => {\n    const stored = localStorage.getItem(key);\n    return stored ? JSON.parse(stored) : initialValue;\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}\n\n// Usage\nconst [theme, setTheme] = useLocalStorage('theme', 'light');",
+    "interview_relevance": "Custom hooks demonstrate advanced React understanding. Interviewers often ask you to build a custom hook (useDebounce, useFetch, useLocalStorage) during live coding.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "react-patterns",
+    "title": "Component Patterns",
+    "explanation": "Common React patterns include: Compound Components (related components sharing implicit state), Render Props (passing a function as prop to control rendering), Controlled vs Uncontrolled components (state in parent vs DOM), and Container/Presentational (logic vs display separation).",
+    "code_example": "// Controlled component\nfunction Input({ value, onChange }) {\n  return <input value={value} onChange={e => onChange(e.target.value)} />;\n}\n\n// Compound components\nfunction Tabs({ children }) {\n  const [active, setActive] = useState(0);\n  return React.Children.map(children, (child, i) =>\n    React.cloneElement(child, { active: i === active, onClick: () => setActive(i) })\n  );\n}",
+    "interview_relevance": "Design patterns show senior-level thinking. Be ready to explain controlled vs uncontrolled inputs, composition over inheritance, and when to use each pattern.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "react-error-boundaries",
+    "title": "Error Boundaries",
+    "explanation": "Error boundaries are React components that catch JavaScript errors in their child component tree, log errors, and display a fallback UI. They use componentDidCatch and getDerivedStateFromError lifecycle methods. Error boundaries must be class components — there's no hook equivalent yet.",
+    "code_example": "class ErrorBoundary extends React.Component {\n  state = { hasError: false };\n\n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    logError(error, info.componentStack);\n  }\n\n  render() {\n    if (this.state.hasError) return <h1>Something went wrong.</h1>;\n    return this.props.children;\n  }\n}\n\n// Usage: <ErrorBoundary><MyComponent /></ErrorBoundary>",
+    "interview_relevance": "Error boundaries test knowledge of React's error handling model. Know that they don't catch async errors, event handler errors, or errors in the boundary itself.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "react-server-components",
+    "title": "React Server Components (RSC)",
+    "explanation": "Server Components render on the server and send serialized output to the client, reducing bundle size. They can directly access databases, file systems, and APIs. Client Components (marked with 'use client') handle interactivity. RSCs cannot use hooks, state, or browser APIs.",
+    "code_example": "// Server Component (default in Next.js App Router)\nasync function ProductPage({ id }) {\n  const product = await db.products.findById(id); // Direct DB access\n  return (\n    <div>\n      <h1>{product.name}</h1>\n      <AddToCartButton productId={id} />  {/* Client Component */}\n    </div>\n  );\n}\n\n// Client Component\n'use client';\nfunction AddToCartButton({ productId }) {\n  const [added, setAdded] = useState(false);\n  return <button onClick={() => setAdded(true)}>Add to Cart</button>;\n}",
+    "interview_relevance": "RSCs are the future of React. Know the mental model (server vs client boundary), limitations of each, and how frameworks like Next.js implement them.",
+    "difficulty": "hard"
+  }
+]

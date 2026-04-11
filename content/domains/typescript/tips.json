@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ts-tip1",
+    "title": "Avoid 'any' Like the Plague",
+    "content": "Never use 'any' in interview code — it defeats the purpose of TypeScript. Use 'unknown' for truly unknown types, generics for flexible types, and type narrowing to handle unions. Showing discipline with types impresses interviewers.",
+    "category": "technical"
+  },
+  {
+    "id": "ts-tip2",
+    "title": "Know Generics Cold",
+    "content": "Generics are the #1 advanced TypeScript topic. Practice writing generic functions, constrained generics, and generic React components. Be able to explain why generics exist (type safety + reusability) without hesitation.",
+    "category": "preparation"
+  },
+  {
+    "id": "ts-tip3",
+    "title": "Understand the Type vs Interface Debate",
+    "content": "Have a clear, reasoned opinion. Common answer: use interface for object shapes (extendable), type for unions and complex types. Know that most teams have a convention — being aware of the trade-offs matters more than the choice.",
+    "category": "communication"
+  },
+  {
+    "id": "ts-tip4",
+    "title": "Practice Utility Types",
+    "content": "Memorize Partial, Required, Pick, Omit, Record, Readonly, ReturnType, and Parameters. Be ready to implement Partial or Pick from scratch using mapped types. This is a common live coding challenge.",
+    "category": "practice"
+  },
+  {
+    "id": "ts-tip5",
+    "title": "Read Real-World Type Definitions",
+    "content": "Study type definitions in popular libraries (React's types, Zod, tRPC). Understanding how production code uses generics, conditional types, and mapped types builds intuition that tutorials can't provide.",
+    "category": "preparation"
+  }
+]

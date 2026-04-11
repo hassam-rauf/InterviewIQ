@@ -1,0 +1,182 @@
+[
+  {
+    "id": "css-q1",
+    "text": "What is the default value of the 'position' property?",
+    "options": ["relative", "absolute", "static", "inherit"],
+    "correct_answer": 2,
+    "explanation": "The default position value is 'static'. Elements with static positioning are placed in the normal document flow and ignore top/right/bottom/left properties.",
+    "difficulty": "easy",
+    "sub_skill": "css.positioning"
+  },
+  {
+    "id": "css-q2",
+    "text": "Which property controls the order of overlapping positioned elements?",
+    "options": ["order", "layer", "z-index", "stack"],
+    "correct_answer": 2,
+    "explanation": "z-index controls the stacking order of positioned elements. Higher values appear on top. It only works on elements with a position value other than static.",
+    "difficulty": "easy",
+    "sub_skill": "css.positioning"
+  },
+  {
+    "id": "css-q3",
+    "text": "What does 'box-sizing: border-box' do?",
+    "options": ["Adds a border to the box", "Makes width/height include padding and border", "Removes the box model", "Sets the box to full width"],
+    "correct_answer": 1,
+    "explanation": "border-box makes the width and height properties include content, padding, and border. This makes sizing more predictable compared to the default content-box.",
+    "difficulty": "easy",
+    "sub_skill": "css.box-model"
+  },
+  {
+    "id": "css-q4",
+    "text": "How do you center a div both horizontally and vertically using Flexbox?",
+    "options": ["display: flex; text-align: center", "display: flex; justify-content: center; align-items: center", "display: flex; margin: auto", "display: flex; align: center"],
+    "correct_answer": 1,
+    "explanation": "justify-content: center centers items on the main axis (horizontal) and align-items: center on the cross axis (vertical) in a flex container.",
+    "difficulty": "easy",
+    "sub_skill": "css.flexbox"
+  },
+  {
+    "id": "css-q5",
+    "text": "What is the specificity of the selector '#nav .link:hover'?",
+    "options": ["0,1,1", "1,2,0", "1,1,1", "0,2,1"],
+    "correct_answer": 1,
+    "explanation": "#nav = 1 ID (1,0,0), .link = 1 class (0,1,0), :hover = 1 pseudo-class (0,1,0). Total: (1,2,0).",
+    "difficulty": "medium",
+    "sub_skill": "css.specificity"
+  },
+  {
+    "id": "css-q6",
+    "text": "What is the difference between 'em' and 'rem' units?",
+    "options": ["They are identical", "em is relative to parent font-size, rem is relative to root font-size", "rem is relative to parent, em is relative to root", "em is for margins, rem is for font sizes"],
+    "correct_answer": 1,
+    "explanation": "'em' is relative to the font-size of the element's parent. 'rem' (root em) is always relative to the root <html> element's font-size, making it more predictable.",
+    "difficulty": "easy",
+    "sub_skill": "css.units"
+  },
+  {
+    "id": "css-q7",
+    "text": "Which CSS property creates a grid layout?",
+    "options": ["display: grid-layout", "display: grid", "layout: grid", "grid: enable"],
+    "correct_answer": 1,
+    "explanation": "display: grid creates a grid container. Its direct children become grid items that can be placed using grid-template-columns, grid-template-rows, and related properties.",
+    "difficulty": "easy",
+    "sub_skill": "css.grid"
+  },
+  {
+    "id": "css-q8",
+    "text": "What does 'flex: 1' shorthand mean?",
+    "options": ["flex-grow: 1, flex-shrink: 0, flex-basis: auto", "flex-grow: 1, flex-shrink: 1, flex-basis: 0", "flex-direction: row", "flex-wrap: wrap"],
+    "correct_answer": 1,
+    "explanation": "flex: 1 expands to flex-grow: 1, flex-shrink: 1, flex-basis: 0. The item can grow and shrink, starting from 0 width, filling available space equally.",
+    "difficulty": "medium",
+    "sub_skill": "css.flexbox"
+  },
+  {
+    "id": "css-q9",
+    "text": "Which property should you animate for best performance?",
+    "options": ["width and height", "margin and padding", "transform and opacity", "top and left"],
+    "correct_answer": 2,
+    "explanation": "transform and opacity are GPU-accelerated and don't trigger layout recalculation. Animating width, height, margin, or position properties causes expensive reflows.",
+    "difficulty": "medium",
+    "sub_skill": "css.animations"
+  },
+  {
+    "id": "css-q10",
+    "text": "What is a CSS custom property?",
+    "options": ["A Sass variable", "A variable defined with -- prefix and used with var()", "A browser-specific property", "An HTML data attribute"],
+    "correct_answer": 1,
+    "explanation": "CSS custom properties (--name) are native CSS variables. They cascade, can be scoped, and can be changed at runtime with JavaScript — unlike preprocessor variables.",
+    "difficulty": "easy",
+    "sub_skill": "css.variables"
+  },
+  {
+    "id": "css-q11",
+    "text": "What is the difference between 'visibility: hidden' and 'display: none'?",
+    "options": ["No difference", "visibility: hidden hides but keeps space, display: none removes from layout", "display: none hides but keeps space", "visibility: hidden is animated, display: none is not"],
+    "correct_answer": 1,
+    "explanation": "visibility: hidden makes the element invisible but it still occupies space in the layout. display: none removes the element from the layout entirely.",
+    "difficulty": "easy",
+    "sub_skill": "css.display"
+  },
+  {
+    "id": "css-q12",
+    "text": "What does the 'clamp()' function do?",
+    "options": ["Limits a value to a range with no responsiveness", "Sets a preferred value with a minimum and maximum bound", "Clamps elements to a container", "Prevents text overflow"],
+    "correct_answer": 1,
+    "explanation": "clamp(min, preferred, max) returns the preferred value clamped between the minimum and maximum. Commonly used for fluid typography: clamp(14px, 2vw, 18px).",
+    "difficulty": "medium",
+    "sub_skill": "css.functions"
+  },
+  {
+    "id": "css-q13",
+    "text": "Which pseudo-element allows you to style the first line of a paragraph?",
+    "options": ["::first-line", ":first-line", "::line-first", "::initial-line"],
+    "correct_answer": 0,
+    "explanation": "::first-line targets the first line of a block element. The double colon (::) distinguishes pseudo-elements from pseudo-classes in CSS3.",
+    "difficulty": "easy",
+    "sub_skill": "css.pseudo"
+  },
+  {
+    "id": "css-q14",
+    "text": "What is a stacking context?",
+    "options": ["The order of CSS rules", "An element that creates a new z-index scope for its children", "The CSS cascade algorithm", "A flexbox alignment property"],
+    "correct_answer": 1,
+    "explanation": "A stacking context is created by elements with certain properties (position + z-index, opacity < 1, transform, etc.). Z-index values are compared within the same stacking context.",
+    "difficulty": "hard",
+    "sub_skill": "css.positioning"
+  },
+  {
+    "id": "css-q15",
+    "text": "What is the ':has()' selector?",
+    "options": ["Checks if element has a class", "A parent selector that matches elements containing specific children", "Checks if CSS variable exists", "Tests for browser support"],
+    "correct_answer": 1,
+    "explanation": ":has() is a relational pseudo-class that selects elements based on their descendants. Example: .card:has(img) selects cards that contain an image.",
+    "difficulty": "hard",
+    "sub_skill": "css.selectors"
+  },
+  {
+    "id": "css-q16",
+    "text": "How do you create a responsive grid that auto-fills columns?",
+    "options": ["grid-template-columns: auto-fill", "grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))", "grid-auto-columns: responsive", "grid-columns: auto"],
+    "correct_answer": 1,
+    "explanation": "repeat(auto-fit, minmax(250px, 1fr)) creates a responsive grid where columns are at least 250px wide and expand to fill available space. auto-fit collapses empty tracks.",
+    "difficulty": "medium",
+    "sub_skill": "css.grid"
+  },
+  {
+    "id": "css-q17",
+    "text": "What is the difference between ':nth-child' and ':nth-of-type'?",
+    "options": ["They are identical", "nth-child counts all siblings, nth-of-type counts only same-type siblings", "nth-of-type counts all siblings, nth-child counts same-type", "nth-child is for classes, nth-of-type is for tags"],
+    "correct_answer": 1,
+    "explanation": ":nth-child(n) counts among all sibling elements regardless of type. :nth-of-type(n) counts only siblings of the same element type (tag name).",
+    "difficulty": "medium",
+    "sub_skill": "css.selectors"
+  },
+  {
+    "id": "css-q18",
+    "text": "What are CSS container queries?",
+    "options": ["Media queries for the viewport", "Queries that style elements based on their container's size", "Queries for container elements only", "JavaScript-based responsive design"],
+    "correct_answer": 1,
+    "explanation": "Container queries (@container) let you apply styles based on the size of a parent container instead of the viewport. This enables truly component-level responsive design.",
+    "difficulty": "hard",
+    "sub_skill": "css.modern"
+  },
+  {
+    "id": "css-q19",
+    "text": "Which property prevents text from wrapping and shows ellipsis?",
+    "options": ["text-overflow: ellipsis (alone)", "white-space: nowrap; overflow: hidden; text-overflow: ellipsis", "text-wrap: none; ellipsis: true", "overflow: ellipsis"],
+    "correct_answer": 1,
+    "explanation": "All three properties are needed: white-space: nowrap prevents wrapping, overflow: hidden clips the content, and text-overflow: ellipsis shows the ... indicator.",
+    "difficulty": "medium",
+    "sub_skill": "css.typography"
+  },
+  {
+    "id": "css-q20",
+    "text": "What does @layer do in CSS?",
+    "options": ["Creates a visual layer like z-index", "Defines a cascade layer to control the order of style precedence", "Creates a new stacking context", "Defines a grid layer"],
+    "correct_answer": 1,
+    "explanation": "@layer lets you define explicit cascade layers, giving you control over which styles take precedence regardless of specificity or source order.",
+    "difficulty": "hard",
+    "sub_skill": "css.modern"
+  }
+]

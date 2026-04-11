@@ -1,0 +1,890 @@
+openapi: 3.1.0
+info:
+  title: InterviewIQ Backend API
+  description: Backend API for InterviewIQ — Universal AI Interview Coach. Handles user profiles, interview sessions, content delivery, progress tracking, and access control.
+  version: 1.0.0
+
+servers:
+  - url: https://interviewiq-api.fly.dev/api/v1
+    description: Production
+  - url: http://localhost:8000/api/v1
+    description: Local development
+
+paths:
+  # ── AUTH ──────────────────────────────────────────────
+  /auth/register:
+    post:
+      operationId: registerUser
+      summary: Register a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  description: User's full name
+                email:
+                  type: string
+                  format: email
+                  description: User's email address
+                password:
+                  type: string
+                  description: User's password (min 6 characters)
+      responses:
+        "201":
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Email already exists
+
+  /auth/login:
+    post:
+      operationId: loginUser
+      summary: Login and get access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+
+  # ── USERS ──────────────────────────────────────────────
+  /users/{user_id}:
+    get:
+      operationId: getUserProfile
+      summary: Get user profile by ID
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "404":
+          description: User not found
+
+    put:
+      operationId: updateUserProfile
+      summary: Update user profile
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                field:
+                  type: string
+                goal:
+                  type: string
+                level:
+                  type: string
+      responses:
+        "200":
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+
+  /users/onboard:
+    post:
+      operationId: onboardUser
+      summary: Store user's onboarding data (field, goal, level)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [field, goal, level]
+              properties:
+                field:
+                  type: string
+                  description: "User's professional field (e.g., Frontend Development, Mechanical Engineering)"
+                goal:
+                  type: string
+                  enum: [interview_prep, exam_prep, skill_assessment, career_switch]
+                  description: "User's goal"
+                level:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+                  description: "Experience level"
+      responses:
+        "200":
+          description: Onboarding complete
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+
+  /users/{user_id}/resume:
+    post:
+      operationId: uploadResume
+      summary: Upload resume text for parsing and personalization
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [raw_text]
+              properties:
+                raw_text:
+                  type: string
+                  description: "Raw resume text pasted by user"
+      responses:
+        "200":
+          description: Resume parsed and stored
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: integer
+                  parsed_skills:
+                    type: array
+                    items:
+                      type: string
+                  parsed_experience:
+                    type: array
+                    items:
+                      type: string
+
+    get:
+      operationId: getResume
+      summary: Get user's parsed resume data
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Parsed resume data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: integer
+                  parsed_skills:
+                    type: array
+                    items:
+                      type: string
+                  parsed_experience:
+                    type: array
+                    items:
+                      type: string
+                  parsed_education:
+                    type: array
+                    items:
+                      type: string
+                  target_roles:
+                    type: array
+                    items:
+                      type: string
+        "404":
+          description: No resume uploaded
+
+  # ── CONTENT ──────────────────────────────────────────────
+  /content/domains:
+    get:
+      operationId: listDomains
+      summary: List all available pre-stored tech domains
+      responses:
+        "200":
+          description: List of domains
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+                    concept_count:
+                      type: integer
+                    question_count:
+                      type: integer
+                    tier_required:
+                      type: string
+
+  /content/domains/{domain_id}:
+    get:
+      operationId: getDomain
+      summary: Get domain detail
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Domain detail
+        "404":
+          description: Domain not found
+
+  /content/domains/{domain_id}/concepts:
+    get:
+      operationId: getDomainConcepts
+      summary: Get concepts for a domain
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of concepts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    title:
+                      type: string
+                    explanation:
+                      type: string
+                    code_example:
+                      type: string
+                    difficulty:
+                      type: string
+
+  /content/domains/{domain_id}/questions:
+    get:
+      operationId: getDomainQuestions
+      summary: Get MCQ questions for a domain
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of MCQ questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    text:
+                      type: string
+                    options:
+                      type: array
+                      items:
+                        type: string
+                    correct_answer:
+                      type: integer
+                    explanation:
+                      type: string
+                    difficulty:
+                      type: string
+                    sub_skill:
+                      type: string
+
+  /content/domains/{domain_id}/tips:
+    get:
+      operationId: getDomainTips
+      summary: Get interview tips for a domain
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of tips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    title:
+                      type: string
+                    content:
+                      type: string
+
+  /content/search:
+    get:
+      operationId: searchContent
+      summary: Search across all pre-stored content
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Search query
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    domain_id:
+                      type: string
+                    title:
+                      type: string
+                    snippet:
+                      type: string
+
+  # ── INTERVIEWS ──────────────────────────────────────────────
+  /interviews:
+    post:
+      operationId: createInterview
+      summary: Start a new interview session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, domain]
+              properties:
+                user_id:
+                  type: integer
+                domain:
+                  type: string
+                  description: "Interview domain (e.g., javascript, react, mechanical-engineering)"
+                mode:
+                  type: string
+                  enum: [stress, friendly]
+                  default: friendly
+                company:
+                  type: string
+                  enum: [google, amazon, meta, startup]
+                personality:
+                  type: string
+                  enum: [hr, technical, faang]
+                  default: technical
+                goal_type:
+                  type: string
+                  enum: [interview_prep, exam_prep, skill_assessment, career_switch]
+                  default: interview_prep
+                feedback_enabled:
+                  type: boolean
+                  default: true
+                resume_based:
+                  type: boolean
+                  default: false
+                question_count:
+                  type: integer
+                  default: 5
+      responses:
+        "201":
+          description: Interview session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewResponse"
+        "409":
+          description: User already has an active interview session
+        "429":
+          description: Rate limit exceeded
+
+  /interviews/{interview_id}:
+    get:
+      operationId: getInterview
+      summary: Get interview session details
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Interview details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewResponse"
+
+  /interviews/{interview_id}/answers:
+    post:
+      operationId: submitAnswer
+      summary: Submit an answer for the current interview
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question_number, question_text, answer_text]
+              properties:
+                question_number:
+                  type: integer
+                question_text:
+                  type: string
+                answer_text:
+                  type: string
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                  description: "ChatGPT's evaluation score for this answer"
+                feedback:
+                  type: object
+                  description: "Structured feedback JSON with strengths, improvements, missing_concepts"
+                difficulty_at_time:
+                  type: string
+                  enum: [easy, medium, hard]
+                sub_skill:
+                  type: string
+                  description: "Specific sub-skill tested (e.g., javascript.closures)"
+                star_coverage:
+                  type: object
+                  description: "STAR coverage for behavioral questions {S: bool, T: bool, A: bool, R: bool}"
+      responses:
+        "200":
+          description: Answer recorded
+        "400":
+          description: Interview not active
+
+  /interviews/{interview_id}/complete:
+    put:
+      operationId: completeInterview
+      summary: End the interview and calculate final scores
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Interview completed with scores
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  score:
+                    type: number
+                  answers_count:
+                    type: integer
+                  status:
+                    type: string
+
+  /interviews/{interview_id}/debrief:
+    get:
+      operationId: getDebrief
+      summary: Get interview debrief with per-answer breakdown
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Full debrief
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  interview_id:
+                    type: integer
+                  score:
+                    type: number
+                  total_questions:
+                    type: integer
+                  strengths:
+                    type: array
+                    items:
+                      type: string
+                  weaknesses:
+                    type: array
+                    items:
+                      type: string
+                  answers:
+                    type: array
+                    items:
+                      type: object
+
+  /interviews/{interview_id}/replay:
+    get:
+      operationId: getReplay
+      summary: Full Q&A replay with annotations
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Full interview replay
+
+  /interviews/{interview_id}/difficulty:
+    get:
+      operationId: getDifficulty
+      summary: Get current adaptive difficulty level
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Current difficulty
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  difficulty_level:
+                    type: string
+                    enum: [easy, medium, hard]
+                  reason:
+                    type: string
+
+  # ── PRACTICE ──────────────────────────────────────────────
+  /practice/daily/{user_id}:
+    get:
+      operationId: getDailyChallenge
+      summary: Get today's 3-question daily challenge
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Daily challenge questions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date:
+                    type: string
+                  questions:
+                    type: array
+                    items:
+                      type: object
+
+  /practice/daily/{user_id}/submit:
+    post:
+      operationId: submitDailyChallenge
+      summary: Submit answers for the daily challenge
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers]
+              properties:
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      question_id:
+                        type: string
+                      selected_answer:
+                        type: integer
+      responses:
+        "200":
+          description: Results with scores and streak update
+
+  # ── PROGRESS ──────────────────────────────────────────────
+  /progress/{user_id}:
+    get:
+      operationId: getProgress
+      summary: Get overall user progress (streak, stats, scores)
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Overall progress
+
+  /progress/{user_id}/skill-radar:
+    get:
+      operationId: getSkillRadar
+      summary: Get per-skill scores for skill radar visualization
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Skill scores per topic
+
+  /progress/{user_id}/history:
+    get:
+      operationId: getInterviewHistory
+      summary: Get interview history with filters
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: domain
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Paginated interview history
+
+  /progress/{user_id}/achievements:
+    get:
+      operationId: getAchievements
+      summary: Get user's unlocked achievement badges
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of achievements
+
+  /progress/{user_id}/readiness:
+    get:
+      operationId: getReadiness
+      summary: Get readiness score and recommendations
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Readiness score (0-100) with recommendations
+
+  /progress/{user_id}/next-steps:
+    get:
+      operationId: getNextSteps
+      summary: Get personalized next steps based on weak areas
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Personalized recommendations
+
+  # ── LEADERBOARD ──────────────────────────────────────────────
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      summary: Get global leaderboard (top users)
+      parameters:
+        - name: field
+          in: query
+          schema:
+            type: string
+          description: Filter by field
+      responses:
+        "200":
+          description: Global leaderboard rankings
+
+  /leaderboard/weekly:
+    get:
+      operationId: getWeeklyLeaderboard
+      summary: Get weekly leaderboard (resets Monday)
+      responses:
+        "200":
+          description: Weekly leaderboard rankings
+
+  # ── ACCESS ──────────────────────────────────────────────
+  /access/check:
+    get:
+      operationId: checkAccess
+      summary: Check user's current tier and limits
+      responses:
+        "200":
+          description: User tier info
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tier:
+                    type: string
+                    enum: [free, premium, pro]
+                  limits:
+                    type: object
+
+  /access/plans:
+    get:
+      operationId: listPlans
+      summary: List available subscription plans
+      responses:
+        "200":
+          description: Available plans with features and pricing
+
+components:
+  schemas:
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        field:
+          type: string
+        goal:
+          type: string
+        level:
+          type: string
+        tier:
+          type: string
+        role:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    InterviewResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        domain:
+          type: string
+        mode:
+          type: string
+        company:
+          type: string
+        personality:
+          type: string
+        difficulty_level:
+          type: string
+        feedback_enabled:
+          type: boolean
+        status:
+          type: string
+        score:
+          type: number
+        started_at:
+          type: string
+          format: date-time
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

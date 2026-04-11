@@ -1,0 +1,32 @@
+[
+  {
+    "id": "beh-tip1",
+    "title": "Prepare 8-10 STAR Stories",
+    "content": "Before any behavioral interview, prepare 8-10 diverse stories covering: leadership, conflict, failure, teamwork, ambiguity, customer impact, tight deadlines, and innovation. Each story should be under 2 minutes and cover all STAR components. Practice out loud.",
+    "category": "preparation"
+  },
+  {
+    "id": "beh-tip2",
+    "title": "Use 'I' Not 'We'",
+    "content": "Interviewers want to understand YOUR contribution. Say 'I proposed...' instead of 'We decided...'. You can acknowledge the team, but be specific about what you personally did. This is not bragging — it's clarity.",
+    "category": "communication"
+  },
+  {
+    "id": "beh-tip3",
+    "title": "Quantify Your Results",
+    "content": "Vague results are weak. Instead of 'it went well', say 'reduced page load time by 40%' or 'saved the team 10 hours/week'. Numbers make your impact tangible and memorable. If you don't have exact numbers, estimate honestly.",
+    "category": "communication"
+  },
+  {
+    "id": "beh-tip4",
+    "title": "Be Honest About Failures",
+    "content": "Don't disguise strengths as weaknesses ('I work too hard'). Share genuine failures where you took responsibility, learned, and improved. Interviewers respect authenticity and self-awareness far more than a perfect track record.",
+    "category": "problem-solving"
+  },
+  {
+    "id": "beh-tip5",
+    "title": "Research Company Values",
+    "content": "Map your stories to the specific company's values before the interview. Amazon uses Leadership Principles, Google tests Googleyness, Meta values bold action. When you naturally reference their language, it shows preparation and cultural fit.",
+    "category": "preparation"
+  }
+]

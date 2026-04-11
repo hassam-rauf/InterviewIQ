@@ -1,0 +1,182 @@
+[
+  {
+    "id": "ts-q1",
+    "text": "What is the difference between 'any' and 'unknown' in TypeScript?",
+    "options": ["They are identical", "any disables type checking; unknown requires type narrowing before use", "unknown is for classes only", "any is stricter than unknown"],
+    "correct_answer": 1,
+    "explanation": "'any' disables all type checking — anything goes. 'unknown' is the type-safe counterpart: you must narrow the type (typeof, instanceof) before performing operations on it.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.types"
+  },
+  {
+    "id": "ts-q2",
+    "text": "Which utility type makes all properties optional?",
+    "options": ["Optional<T>", "Partial<T>", "Maybe<T>", "Nullable<T>"],
+    "correct_answer": 1,
+    "explanation": "Partial<T> creates a type with all properties of T set to optional. It's commonly used for update operations where you only need to provide changed fields.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.utility-types"
+  },
+  {
+    "id": "ts-q3",
+    "text": "What does the 'keyof' operator return?",
+    "options": ["The values of an object", "A union of all property names (keys) of a type", "The first key of an object", "An array of keys"],
+    "correct_answer": 1,
+    "explanation": "keyof T produces a union type of all property names of T. For example, keyof { name: string; age: number } results in 'name' | 'age'.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.operators"
+  },
+  {
+    "id": "ts-q4",
+    "text": "What is a discriminated union?",
+    "options": ["A union with a common literal property used for type narrowing", "A union that excludes certain types", "A union of only primitive types", "A deprecated TypeScript feature"],
+    "correct_answer": 0,
+    "explanation": "A discriminated union has a common property (discriminant) with literal types that TypeScript uses for exhaustive type narrowing in switch statements.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.unions"
+  },
+  {
+    "id": "ts-q5",
+    "text": "What does the 'infer' keyword do in conditional types?",
+    "options": ["Infers variable types automatically", "Declares a type variable to be inferred within a conditional type", "Infers function return types", "Creates type inference rules"],
+    "correct_answer": 1,
+    "explanation": "'infer' introduces a type variable within a conditional type that TypeScript infers from the matched pattern. Example: T extends Promise<infer R> ? R : T extracts the resolved type.",
+    "difficulty": "hard",
+    "sub_skill": "typescript.conditional-types"
+  },
+  {
+    "id": "ts-q6",
+    "text": "What is the difference between interface and type in TypeScript?",
+    "options": ["No difference", "Interfaces support declaration merging and extends; types support unions and intersections", "Types are for objects; interfaces are for functions", "Interfaces are deprecated"],
+    "correct_answer": 1,
+    "explanation": "Interfaces can be extended (extends) and merged (same name declared twice). Types can represent unions, tuples, primitives, and use intersections (&). Both define object shapes.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.fundamentals"
+  },
+  {
+    "id": "ts-q7",
+    "text": "What does 'as const' do?",
+    "options": ["Declares a constant variable", "Creates a deeply readonly literal type", "Converts to a const enum", "Asserts a type at runtime"],
+    "correct_answer": 1,
+    "explanation": "'as const' creates a readonly literal type. Arrays become readonly tuples, objects get readonly properties with literal types instead of widened types (string vs 'hello').",
+    "difficulty": "medium",
+    "sub_skill": "typescript.assertions"
+  },
+  {
+    "id": "ts-q8",
+    "text": "How do you make a generic type constrained?",
+    "options": ["Using the 'limit' keyword", "Using the 'extends' keyword in the generic parameter", "Using type guards", "Using 'implements'"],
+    "correct_answer": 1,
+    "explanation": "Generic constraints use extends: function fn<T extends HasLength>(arg: T). This ensures T must have at least the properties of HasLength.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.generics"
+  },
+  {
+    "id": "ts-q9",
+    "text": "What is a type guard function?",
+    "options": ["A function that throws on type errors", "A function returning 'param is Type' that narrows types in conditional blocks", "A function that validates runtime types", "A built-in TypeScript function"],
+    "correct_answer": 1,
+    "explanation": "Type guard functions have a return type of 'param is Type'. When they return true, TypeScript narrows the parameter to that type within the conditional block.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.type-guards"
+  },
+  {
+    "id": "ts-q10",
+    "text": "What does Record<string, number> represent?",
+    "options": ["An array of numbers", "An object with string keys and number values", "A Map<string, number>", "A database record"],
+    "correct_answer": 1,
+    "explanation": "Record<K, V> creates an object type with keys of type K and values of type V. Record<string, number> is equivalent to { [key: string]: number }.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.utility-types"
+  },
+  {
+    "id": "ts-q11",
+    "text": "What is the 'never' type used for?",
+    "options": ["Variables that are always undefined", "Values that should never occur — unreachable code, exhaustive checks, impossible states", "Optional parameters", "Empty objects"],
+    "correct_answer": 1,
+    "explanation": "'never' represents values that never occur. It's the return type of functions that always throw, and it's used in exhaustive switch checks to ensure all cases are handled.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.types"
+  },
+  {
+    "id": "ts-q12",
+    "text": "What does Omit<T, K> do?",
+    "options": ["Adds property K to type T", "Creates a type with all properties of T except those in K", "Removes methods from T", "Makes K properties optional"],
+    "correct_answer": 1,
+    "explanation": "Omit<T, K> constructs a type by picking all properties from T and removing those in K. Example: Omit<User, 'password'> creates a User type without the password field.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.utility-types"
+  },
+  {
+    "id": "ts-q13",
+    "text": "What is declaration merging?",
+    "options": ["Combining two files into one", "TypeScript automatically merging multiple declarations of the same interface", "Merging type and interface definitions", "A build optimization"],
+    "correct_answer": 1,
+    "explanation": "When you declare the same interface name twice, TypeScript merges them into a single interface with properties from both. This is used extensively for augmenting library types.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.interfaces"
+  },
+  {
+    "id": "ts-q14",
+    "text": "What does the 'satisfies' operator do?",
+    "options": ["Validates types at runtime", "Checks that a value matches a type while preserving its literal type", "Replaces type assertions", "Creates a type constraint"],
+    "correct_answer": 1,
+    "explanation": "'satisfies' validates that a value conforms to a type without widening it. Unlike type annotation, it preserves the narrower literal type while ensuring the shape matches.",
+    "difficulty": "hard",
+    "sub_skill": "typescript.operators"
+  },
+  {
+    "id": "ts-q15",
+    "text": "How do you type a function that accepts any number of arguments?",
+    "options": ["function fn(args: any)", "function fn(...args: unknown[]): void", "function fn(arguments: [])", "function fn(*args)"],
+    "correct_answer": 1,
+    "explanation": "Rest parameters with a typed array (...args: T[]) accept any number of arguments. Use unknown[] for type safety, or specific tuple types for more precise typing.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.functions"
+  },
+  {
+    "id": "ts-q16",
+    "text": "What is a mapped type?",
+    "options": ["A type created by Array.map()", "A type that transforms each property of another type using [K in keyof T] syntax", "A Map<K, V> type", "A type mapping between modules"],
+    "correct_answer": 1,
+    "explanation": "Mapped types iterate over property keys to create new types. The syntax [K in keyof T]: T[K] processes each property. Partial, Readonly, and Required are built-in mapped types.",
+    "difficulty": "hard",
+    "sub_skill": "typescript.mapped-types"
+  },
+  {
+    "id": "ts-q17",
+    "text": "What does ReturnType<T> extract?",
+    "options": ["The parameter types of function T", "The return type of function type T", "The type of 'return' statements", "The constructor return type"],
+    "correct_answer": 1,
+    "explanation": "ReturnType<T> extracts the return type from a function type. Example: ReturnType<() => string> is string. It uses conditional types with infer internally.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.utility-types"
+  },
+  {
+    "id": "ts-q18",
+    "text": "What is the difference between 'type assertion' and 'type casting'?",
+    "options": ["They are the same — both change the runtime type", "Type assertions (as Type) only affect compile-time type checking, not runtime behavior", "Type casting changes runtime type, assertions don't exist", "Assertions are safer than casting"],
+    "correct_answer": 1,
+    "explanation": "TypeScript has type assertions (as Type), not type casting. Assertions tell the compiler to treat a value as a different type but generate no runtime code. The value is unchanged at runtime.",
+    "difficulty": "medium",
+    "sub_skill": "typescript.assertions"
+  },
+  {
+    "id": "ts-q19",
+    "text": "What does 'readonly' modifier do on a property?",
+    "options": ["Makes it private", "Prevents the property from being reassigned after initialization", "Makes it optional", "Removes it from the type"],
+    "correct_answer": 1,
+    "explanation": "readonly prevents reassignment of a property after the object is created. Note: it's a compile-time check only — it doesn't enforce immutability at runtime.",
+    "difficulty": "easy",
+    "sub_skill": "typescript.modifiers"
+  },
+  {
+    "id": "ts-q20",
+    "text": "How do you type a React component's props in TypeScript?",
+    "options": ["function Component(props: any)", "function Component({ name }: { name: string }) or with an interface", "function Component<Props>()", "Props typing is automatic"],
+    "correct_answer": 1,
+    "explanation": "Props are typed using inline object types or interfaces: interface Props { name: string } then function Component({ name }: Props). Generic components use function Component<T>(props: Props<T>).",
+    "difficulty": "easy",
+    "sub_skill": "typescript.react"
+  }
+]

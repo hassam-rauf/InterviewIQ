@@ -1,0 +1,82 @@
+[
+  {
+    "id": "js-closures",
+    "title": "Closures",
+    "explanation": "A closure is a function that has access to variables from its outer (enclosing) function's scope, even after the outer function has returned. This is possible because the inner function maintains a reference to the outer function's variable environment.",
+    "code_example": "function createCounter() {\n  let count = 0;\n  return function() {\n    return ++count;\n  };\n}\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2",
+    "interview_relevance": "Closures are one of the most frequently asked JavaScript interview topics. Understanding closures demonstrates deep knowledge of scope, execution context, and memory management.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "js-promises",
+    "title": "Promises and Async/Await",
+    "explanation": "Promises represent the eventual completion or failure of an asynchronous operation. Async/await is syntactic sugar over promises that makes asynchronous code look synchronous.",
+    "code_example": "async function fetchData() {\n  try {\n    const response = await fetch('/api/data');\n    const data = await response.json();\n    return data;\n  } catch (error) {\n    console.error('Failed:', error);\n  }\n}",
+    "interview_relevance": "Async programming is essential for modern JavaScript. Interviewers test understanding of promise chaining, error handling, and the event loop.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "js-event-loop",
+    "title": "Event Loop",
+    "explanation": "The event loop is JavaScript's mechanism for handling asynchronous operations. It continuously checks the call stack and task queues (microtask and macrotask), executing callbacks when the stack is empty.",
+    "code_example": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n// Output: 1, 4, 3, 2",
+    "interview_relevance": "Understanding the event loop is critical for debugging async issues and is a common senior-level interview question.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "js-prototypes",
+    "title": "Prototypal Inheritance",
+    "explanation": "JavaScript uses prototypal inheritance where objects can inherit properties and methods from other objects through the prototype chain.",
+    "code_example": "function Animal(name) {\n  this.name = name;\n}\nAnimal.prototype.speak = function() {\n  return `${this.name} makes a sound`;\n};\nconst dog = new Animal('Rex');\ndog.speak(); // 'Rex makes a sound'",
+    "interview_relevance": "Prototypes are fundamental to JavaScript's object model. Interviewers assess understanding of inheritance, the prototype chain, and ES6 classes.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "js-hoisting",
+    "title": "Hoisting",
+    "explanation": "Hoisting is JavaScript's behavior of moving variable and function declarations to the top of their scope during the compilation phase. var declarations are hoisted and initialized to undefined, while let/const are hoisted but not initialized (temporal dead zone).",
+    "code_example": "console.log(x); // undefined (var is hoisted)\nvar x = 5;\n\nconsole.log(y); // ReferenceError (let TDZ)\nlet y = 10;",
+    "interview_relevance": "Hoisting questions test understanding of JavaScript's execution model and the differences between var, let, and const.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "js-this",
+    "title": "The 'this' Keyword",
+    "explanation": "In JavaScript, 'this' refers to the object that is executing the current function. Its value depends on how the function is called: method call, constructor, explicit binding (call/apply/bind), or arrow function.",
+    "code_example": "const obj = {\n  name: 'Alice',\n  greet() { return `Hi, ${this.name}`; },\n  greetArrow: () => `Hi, ${this.name}` // 'this' is lexical\n};\nobj.greet(); // 'Hi, Alice'\nobj.greetArrow(); // 'Hi, undefined'",
+    "interview_relevance": "Understanding 'this' binding is crucial for both interviews and real-world debugging. It tests knowledge of execution context.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "js-destructuring",
+    "title": "Destructuring Assignment",
+    "explanation": "Destructuring allows you to extract values from arrays or properties from objects into distinct variables using a concise syntax.",
+    "code_example": "const { name, age } = { name: 'Bob', age: 30, city: 'NY' };\nconst [first, ...rest] = [1, 2, 3, 4];\n// name = 'Bob', age = 30\n// first = 1, rest = [2, 3, 4]",
+    "interview_relevance": "Destructuring is used extensively in modern JavaScript and React. Interviewers expect candidates to use it fluently.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "js-modules",
+    "title": "ES6 Modules",
+    "explanation": "ES6 modules allow you to split code into separate files with import/export syntax. Modules have their own scope and support named exports, default exports, and re-exports.",
+    "code_example": "// math.js\nexport const add = (a, b) => a + b;\nexport default function multiply(a, b) { return a * b; }\n\n// app.js\nimport multiply, { add } from './math.js';",
+    "interview_relevance": "Module systems are essential for code organization. Interviewers test understanding of import/export, tree shaking, and CommonJS vs ESM.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "js-map-set",
+    "title": "Map and Set",
+    "explanation": "Map is a collection of key-value pairs where keys can be any type. Set is a collection of unique values. Both are iterable and maintain insertion order.",
+    "code_example": "const map = new Map();\nmap.set('key', 'value');\nmap.set(42, 'number key');\n\nconst set = new Set([1, 2, 2, 3]);\nconsole.log([...set]); // [1, 2, 3]",
+    "interview_relevance": "Map and Set are often tested in algorithm questions. Understanding when to use them vs plain objects/arrays shows practical knowledge.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "js-generators",
+    "title": "Generators and Iterators",
+    "explanation": "Generators are functions that can be paused and resumed using the yield keyword. They implement the iterator protocol, making them useful for lazy evaluation and custom iteration.",
+    "code_example": "function* fibonacci() {\n  let a = 0, b = 1;\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\nconst gen = fibonacci();\ngen.next().value; // 0\ngen.next().value; // 1\ngen.next().value; // 1",
+    "interview_relevance": "Generators test advanced JavaScript knowledge. They're relevant to understanding async generators, Redux-Saga, and custom iterables.",
+    "difficulty": "hard"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "sd-q1",
+    "text": "What is horizontal scaling?",
+    "options": ["Adding more RAM to a single server", "Adding more servers behind a load balancer", "Increasing database connections", "Upgrading the CPU"],
+    "correct_answer": 1,
+    "explanation": "Horizontal scaling (scaling out) adds more machines to distribute load. Vertical scaling adds more resources to a single machine. Horizontal scaling is preferred for availability and fault tolerance.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.scalability"
+  },
+  {
+    "id": "sd-q2",
+    "text": "Which caching strategy reads from cache first, falls back to database on miss?",
+    "options": ["Write-Through", "Write-Behind", "Cache-Aside (Lazy Loading)", "Read-Through"],
+    "correct_answer": 2,
+    "explanation": "Cache-Aside: the application checks the cache first. On a miss, it reads from the database and populates the cache. The application manages both cache and database.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.caching"
+  },
+  {
+    "id": "sd-q3",
+    "text": "What does the CAP theorem state?",
+    "options": ["You can have all three: Consistency, Availability, Partition tolerance", "A distributed system can guarantee at most two of: Consistency, Availability, Partition tolerance", "Caching Always Performs better than direct database access", "Consistent APIs Produce reliable systems"],
+    "correct_answer": 1,
+    "explanation": "CAP theorem states that in a distributed system, during a network partition, you must choose between consistency (all nodes see same data) and availability (every request gets a response).",
+    "difficulty": "medium",
+    "sub_skill": "system-design.distributed"
+  },
+  {
+    "id": "sd-q4",
+    "text": "What is the primary benefit of a CDN?",
+    "options": ["Database replication", "Serving static content from edge servers close to users, reducing latency", "Load balancing application servers", "API rate limiting"],
+    "correct_answer": 1,
+    "explanation": "CDNs cache static assets (images, CSS, JS) at geographically distributed edge servers, reducing latency by serving content from the location nearest to the user.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.cdn"
+  },
+  {
+    "id": "sd-q5",
+    "text": "When should you use a message queue instead of synchronous HTTP calls?",
+    "options": ["Always — async is always better", "When the calling service doesn't need an immediate response and you want decoupling", "Only for email notifications", "When you need strong consistency"],
+    "correct_answer": 1,
+    "explanation": "Message queues are ideal when: the caller doesn't need an immediate response, you want to decouple services, you need to handle traffic spikes (load leveling), or you want retry/dead-letter handling.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.messaging"
+  },
+  {
+    "id": "sd-q6",
+    "text": "What is database sharding?",
+    "options": ["Replicating data across read replicas", "Splitting data across multiple database instances based on a shard key", "Backing up the database", "Compressing database tables"],
+    "correct_answer": 1,
+    "explanation": "Sharding partitions data across multiple database instances. Each shard holds a subset of the data (e.g., users A-M on shard 1, N-Z on shard 2). It enables horizontal scaling of databases.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.databases"
+  },
+  {
+    "id": "sd-q7",
+    "text": "What is the Saga pattern?",
+    "options": ["A design pattern for UI navigation", "A pattern for managing distributed transactions using a sequence of local transactions with compensating actions", "A logging pattern", "A caching strategy"],
+    "correct_answer": 1,
+    "explanation": "The Saga pattern manages distributed transactions by breaking them into local transactions. If one step fails, compensating transactions undo previous steps. Used instead of 2PC in microservices.",
+    "difficulty": "hard",
+    "sub_skill": "system-design.consistency"
+  },
+  {
+    "id": "sd-q8",
+    "text": "What is the Token Bucket algorithm used for?",
+    "options": ["Authentication", "Rate limiting — controlling request throughput with smooth burst handling", "Token-based authorization", "Database connection pooling"],
+    "correct_answer": 1,
+    "explanation": "Token Bucket is a rate limiting algorithm. A bucket fills with tokens at a fixed rate. Each request consumes a token. When empty, requests are rejected. It allows controlled bursts up to bucket capacity.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.rate-limiting"
+  },
+  {
+    "id": "sd-q9",
+    "text": "What is eventual consistency?",
+    "options": ["Data is always consistent", "All replicas will eventually converge to the same state, but reads may temporarily return stale data", "Data consistency is optional", "The database eventually becomes consistent after restart"],
+    "correct_answer": 1,
+    "explanation": "Eventual consistency means that, given enough time without new updates, all replicas will converge to the same value. Reads may return stale data temporarily. Used in many NoSQL databases.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.consistency"
+  },
+  {
+    "id": "sd-q10",
+    "text": "What is a circuit breaker pattern?",
+    "options": ["An electrical safety mechanism", "A pattern that stops calling a failing service after repeated failures, allowing it time to recover", "A database connection limiter", "A firewall rule"],
+    "correct_answer": 1,
+    "explanation": "The circuit breaker pattern monitors call failures. After a threshold of failures, it 'opens' (stops calling the service) for a timeout period, then 'half-opens' to test recovery. This prevents cascading failures.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.resilience"
+  },
+  {
+    "id": "sd-q11",
+    "text": "What is the main advantage of microservices over monoliths?",
+    "options": ["Microservices are always faster", "Independent deployment, scaling, and technology choices per service", "Less code to maintain", "Simpler architecture"],
+    "correct_answer": 1,
+    "explanation": "Microservices allow each service to be deployed, scaled, and updated independently. Teams can choose different technologies per service. The trade-off is increased operational complexity.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.architecture"
+  },
+  {
+    "id": "sd-q12",
+    "text": "What is CQRS?",
+    "options": ["A database query language", "Command Query Responsibility Segregation — separating read and write models", "A caching replacement strategy", "A REST API convention"],
+    "correct_answer": 1,
+    "explanation": "CQRS separates the data model for reads (queries) from writes (commands). This allows independent optimization: writes can use a normalized model while reads use denormalized views.",
+    "difficulty": "hard",
+    "sub_skill": "system-design.patterns"
+  },
+  {
+    "id": "sd-q13",
+    "text": "What is a reverse proxy?",
+    "options": ["A proxy that blocks incoming traffic", "A server that sits in front of backend servers, forwarding client requests and providing SSL, caching, and load balancing", "A VPN service", "A client-side proxy"],
+    "correct_answer": 1,
+    "explanation": "A reverse proxy (Nginx, HAProxy) sits between clients and backend servers. It can provide load balancing, SSL termination, caching, compression, and security. Clients communicate only with the proxy.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.infrastructure"
+  },
+  {
+    "id": "sd-q14",
+    "text": "What is database replication?",
+    "options": ["Sharding data across servers", "Copying data across multiple database servers for redundancy and read scaling", "Compressing database tables", "Encrypting database connections"],
+    "correct_answer": 1,
+    "explanation": "Replication copies data from a primary (master) to one or more replicas (slaves). Replicas can serve read queries, improving read throughput and providing failover if the primary goes down.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.databases"
+  },
+  {
+    "id": "sd-q15",
+    "text": "When would you choose GraphQL over REST?",
+    "options": ["Always — GraphQL is superior", "When clients need flexible queries, the frontend fetches varying data shapes, or you want to reduce over-fetching", "Only for real-time applications", "When you need better caching"],
+    "correct_answer": 1,
+    "explanation": "GraphQL excels when: clients need different data shapes (mobile vs web), you want to reduce over/under-fetching, or you have complex nested data. REST is simpler for CRUD and better for caching.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.api-design"
+  },
+  {
+    "id": "sd-q16",
+    "text": "What is a dead letter queue?",
+    "options": ["A queue for deleted messages", "A queue that stores messages that failed processing after maximum retry attempts", "An empty queue", "A queue with expired messages"],
+    "correct_answer": 1,
+    "explanation": "A dead letter queue (DLQ) stores messages that couldn't be processed after a configured number of retries. It prevents poison messages from blocking the main queue and enables debugging.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.messaging"
+  },
+  {
+    "id": "sd-q17",
+    "text": "What is the difference between SQL and NoSQL databases?",
+    "options": ["SQL is faster; NoSQL is slower", "SQL uses structured schemas with ACID; NoSQL offers flexible schemas with horizontal scaling", "NoSQL is newer and always better", "SQL is for small data; NoSQL for big data"],
+    "correct_answer": 1,
+    "explanation": "SQL databases (PostgreSQL, MySQL) provide structured schemas, ACID transactions, and powerful joins. NoSQL (MongoDB, Cassandra) offers schema flexibility, horizontal scaling, and eventual consistency.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.databases"
+  },
+  {
+    "id": "sd-q18",
+    "text": "What is idempotency and why does it matter?",
+    "options": ["Sending requests faster", "Making an operation produce the same result regardless of how many times it's called", "A security mechanism", "A database optimization"],
+    "correct_answer": 1,
+    "explanation": "An idempotent operation produces the same result whether called once or many times. Critical for APIs with retries — if a payment request is retried, you shouldn't charge twice. Use idempotency keys.",
+    "difficulty": "medium",
+    "sub_skill": "system-design.api-design"
+  },
+  {
+    "id": "sd-q19",
+    "text": "What is a WebSocket used for?",
+    "options": ["Faster HTTP requests", "Full-duplex, persistent connection for real-time bidirectional communication", "Database connections", "File uploads"],
+    "correct_answer": 1,
+    "explanation": "WebSockets provide a persistent, bidirectional connection between client and server. Ideal for real-time features: chat, live updates, multiplayer games. More efficient than polling for frequent updates.",
+    "difficulty": "easy",
+    "sub_skill": "system-design.networking"
+  },
+  {
+    "id": "sd-q20",
+    "text": "What is event sourcing?",
+    "options": ["A front-end event handling pattern", "Storing all state changes as an immutable sequence of events instead of current state", "Publishing events to message queues", "Source control for events"],
+    "correct_answer": 1,
+    "explanation": "Event sourcing stores every state change as an immutable event. Current state is derived by replaying events. Benefits: full audit trail, temporal queries, easy debugging. Used with CQRS.",
+    "difficulty": "hard",
+    "sub_skill": "system-design.patterns"
+  }
+]

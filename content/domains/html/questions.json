@@ -1,0 +1,182 @@
+[
+  {
+    "id": "html-q1",
+    "text": "Which HTML element is used to define the main content of a document?",
+    "options": ["<content>", "<main>", "<body>", "<section>"],
+    "correct_answer": 1,
+    "explanation": "The <main> element represents the dominant content of the <body>. It should be unique and not contain content repeated across pages like navigation.",
+    "difficulty": "easy",
+    "sub_skill": "html.semantic"
+  },
+  {
+    "id": "html-q2",
+    "text": "What does the 'alt' attribute on an <img> tag do?",
+    "options": ["Sets the image title on hover", "Provides alternative text for screen readers and when image fails to load", "Defines the image alignment", "Specifies an alternative image source"],
+    "correct_answer": 1,
+    "explanation": "The alt attribute provides alternative text that describes the image. It's essential for accessibility (screen readers) and displays when the image cannot load.",
+    "difficulty": "easy",
+    "sub_skill": "html.accessibility"
+  },
+  {
+    "id": "html-q3",
+    "text": "Which input type provides a date picker in modern browsers?",
+    "options": ["<input type='calendar'>", "<input type='date'>", "<input type='datetime'>", "<input type='picker'>"],
+    "correct_answer": 1,
+    "explanation": "The date input type renders a native date picker in supported browsers, providing a better user experience than text input.",
+    "difficulty": "easy",
+    "sub_skill": "html.forms"
+  },
+  {
+    "id": "html-q4",
+    "text": "What is the purpose of the <meta viewport> tag?",
+    "options": ["To set the page title", "To control layout on mobile browsers", "To define character encoding", "To improve SEO ranking"],
+    "correct_answer": 1,
+    "explanation": "The viewport meta tag controls how the page is displayed on mobile devices, setting the width and initial scale for responsive design.",
+    "difficulty": "easy",
+    "sub_skill": "html.meta"
+  },
+  {
+    "id": "html-q5",
+    "text": "Which attribute makes a form field mandatory before submission?",
+    "options": ["mandatory", "required", "validate", "must-fill"],
+    "correct_answer": 1,
+    "explanation": "The 'required' attribute prevents form submission if the field is empty, providing built-in HTML validation without JavaScript.",
+    "difficulty": "easy",
+    "sub_skill": "html.forms"
+  },
+  {
+    "id": "html-q6",
+    "text": "What is the difference between <div> and <span>?",
+    "options": ["<div> is inline, <span> is block", "<div> is block-level, <span> is inline", "They are identical", "<div> is for text, <span> is for containers"],
+    "correct_answer": 1,
+    "explanation": "<div> is a block-level element that takes full width and starts on a new line. <span> is inline and only takes as much width as its content.",
+    "difficulty": "easy",
+    "sub_skill": "html.fundamentals"
+  },
+  {
+    "id": "html-q7",
+    "text": "Which HTML5 element is best for a navigation menu?",
+    "options": ["<menu>", "<nav>", "<navigation>", "<links>"],
+    "correct_answer": 1,
+    "explanation": "The <nav> element represents a section with navigation links. It improves accessibility by helping screen readers identify navigation regions.",
+    "difficulty": "easy",
+    "sub_skill": "html.semantic"
+  },
+  {
+    "id": "html-q8",
+    "text": "What does the 'defer' attribute do on a <script> tag?",
+    "options": ["Loads the script asynchronously and executes immediately", "Delays script download until DOM is ready", "Downloads the script during HTML parsing and executes after DOM is complete", "Prevents the script from executing"],
+    "correct_answer": 2,
+    "explanation": "'defer' downloads the script in parallel with HTML parsing but delays execution until the DOM is fully built, preserving script order.",
+    "difficulty": "medium",
+    "sub_skill": "html.performance"
+  },
+  {
+    "id": "html-q9",
+    "text": "Which attribute is used to open a link in a new tab?",
+    "options": ["target='_new'", "target='_blank'", "open='new'", "href='_blank'"],
+    "correct_answer": 1,
+    "explanation": "target='_blank' opens the link in a new tab or window. For security, always add rel='noopener noreferrer' with _blank targets.",
+    "difficulty": "easy",
+    "sub_skill": "html.fundamentals"
+  },
+  {
+    "id": "html-q10",
+    "text": "What is the purpose of the <figure> and <figcaption> elements?",
+    "options": ["To create image galleries", "To associate a caption with self-contained content like images or diagrams", "To display mathematical figures", "To create numbered lists"],
+    "correct_answer": 1,
+    "explanation": "<figure> wraps self-contained content (images, diagrams, code) and <figcaption> provides a caption. This semantic pairing improves accessibility.",
+    "difficulty": "easy",
+    "sub_skill": "html.semantic"
+  },
+  {
+    "id": "html-q11",
+    "text": "What is the difference between localStorage and sessionStorage?",
+    "options": ["localStorage is faster", "localStorage persists after browser close, sessionStorage clears when tab closes", "sessionStorage has more storage space", "They are identical"],
+    "correct_answer": 1,
+    "explanation": "localStorage data persists indefinitely until explicitly cleared. sessionStorage data is cleared when the browser tab is closed.",
+    "difficulty": "medium",
+    "sub_skill": "html.storage"
+  },
+  {
+    "id": "html-q12",
+    "text": "Which ARIA role indicates a button that opens a dropdown?",
+    "options": ["role='dropdown'", "role='menu'", "aria-haspopup='true'", "role='popup'"],
+    "correct_answer": 2,
+    "explanation": "aria-haspopup='true' indicates that the element triggers a popup (menu, dialog, etc.). This is an ARIA state attribute, not a role.",
+    "difficulty": "medium",
+    "sub_skill": "html.accessibility"
+  },
+  {
+    "id": "html-q13",
+    "text": "What is the correct HTML5 doctype declaration?",
+    "options": ["<!DOCTYPE html5>", "<!DOCTYPE HTML PUBLIC>", "<!DOCTYPE html>", "<doctype html>"],
+    "correct_answer": 2,
+    "explanation": "<!DOCTYPE html> is the HTML5 doctype. It's simpler than previous versions and triggers standards mode in browsers.",
+    "difficulty": "easy",
+    "sub_skill": "html.fundamentals"
+  },
+  {
+    "id": "html-q14",
+    "text": "What does the 'loading' attribute on <img> control?",
+    "options": ["Image quality", "When the image is fetched — eagerly or lazily", "Image animation", "Error handling"],
+    "correct_answer": 1,
+    "explanation": "loading='lazy' defers image loading until it's near the viewport, improving page load performance. loading='eager' (default) loads immediately.",
+    "difficulty": "medium",
+    "sub_skill": "html.performance"
+  },
+  {
+    "id": "html-q15",
+    "text": "Which element groups related form controls with a label?",
+    "options": ["<group>", "<fieldset> with <legend>", "<formgroup>", "<section>"],
+    "correct_answer": 1,
+    "explanation": "<fieldset> groups related form elements and <legend> provides a caption for the group. This improves form accessibility and visual organization.",
+    "difficulty": "medium",
+    "sub_skill": "html.forms"
+  },
+  {
+    "id": "html-q16",
+    "text": "What is the purpose of the 'data-*' attributes?",
+    "options": ["To store custom data on HTML elements accessible via JavaScript", "To define database connections", "To set default form values", "To create data bindings"],
+    "correct_answer": 0,
+    "explanation": "data-* attributes store custom data on elements. Access them via element.dataset in JavaScript. They're valid HTML and don't affect rendering.",
+    "difficulty": "easy",
+    "sub_skill": "html.fundamentals"
+  },
+  {
+    "id": "html-q17",
+    "text": "What is the Shadow DOM?",
+    "options": ["A hidden copy of the DOM", "An encapsulated DOM tree attached to an element with scoped styles", "The DOM before it renders", "A performance optimization technique"],
+    "correct_answer": 1,
+    "explanation": "Shadow DOM provides encapsulation for web components. Styles and markup inside a shadow tree are isolated from the rest of the document.",
+    "difficulty": "hard",
+    "sub_skill": "html.web-components"
+  },
+  {
+    "id": "html-q18",
+    "text": "Which tag is used to preload a critical resource?",
+    "options": ["<link rel='preload'>", "<link rel='prefetch'>", "<meta preload>", "<script preload>"],
+    "correct_answer": 0,
+    "explanation": "rel='preload' tells the browser to fetch a resource early because it's needed soon. rel='prefetch' is for resources likely needed on the next page.",
+    "difficulty": "hard",
+    "sub_skill": "html.performance"
+  },
+  {
+    "id": "html-q19",
+    "text": "What happens when you nest a <button> inside an <a> tag?",
+    "options": ["It works perfectly", "The button overrides the link", "It's invalid HTML — interactive elements cannot nest inside other interactive elements", "The link wraps the button visually"],
+    "correct_answer": 2,
+    "explanation": "The HTML spec forbids nesting interactive content (buttons, links, inputs) inside other interactive content. Browsers handle it inconsistently.",
+    "difficulty": "medium",
+    "sub_skill": "html.fundamentals"
+  },
+  {
+    "id": "html-q20",
+    "text": "What is the Intersection Observer API used for?",
+    "options": ["Detecting DOM mutations", "Observing when elements enter or exit the viewport", "Monitoring network requests", "Tracking user clicks"],
+    "correct_answer": 1,
+    "explanation": "Intersection Observer asynchronously detects when elements cross a threshold of visibility in the viewport. Used for lazy loading, infinite scroll, and analytics.",
+    "difficulty": "hard",
+    "sub_skill": "html.web-apis"
+  }
+]
