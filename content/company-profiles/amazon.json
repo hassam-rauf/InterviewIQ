@@ -1,0 +1,23 @@
+{
+  "id": "amazon",
+  "name": "Amazon",
+  "description": "Heavily focused on Leadership Principles (LPs). Every answer is evaluated against specific LPs.",
+  "interview_style": "leadership_principle_driven",
+  "focus_areas": ["leadership principles", "system design", "coding", "behavioral (LP-mapped)", "operational excellence"],
+  "difficulty": "hard",
+  "rounds": [
+    {"type": "online_assessment", "description": "2 coding problems + work simulation", "focus": "algorithms and LP-based scenarios"},
+    {"type": "phone_screen", "description": "45-60 min coding + behavioral", "focus": "coding with LP questions"},
+    {"type": "onsite_loop", "description": "4-5 rounds, each mapped to specific LPs", "focus": "2 coding + 1 system design + 2 behavioral"},
+    {"type": "bar_raiser", "description": "One interviewer is a Bar Raiser from a different team", "focus": "overall hire/no-hire calibration"}
+  ],
+  "tips": [
+    "Map every behavioral answer to a specific Leadership Principle",
+    "Use STAR format strictly — Amazon interviewers are trained to evaluate STAR",
+    "Prepare 2-3 stories per LP you expect (Customer Obsession, Ownership, Dive Deep, Bias for Action, Deliver Results)",
+    "The Bar Raiser has veto power — take every round seriously",
+    "Show data-driven decision making and measurable results"
+  ],
+  "common_topics": ["arrays", "strings", "trees", "hash maps", "system design at scale", "operational metrics"],
+  "culture_values": ["customer obsession", "ownership", "bias for action", "dive deep", "deliver results", "earn trust", "disagree and commit"]
+}

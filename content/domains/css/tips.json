@@ -1,0 +1,32 @@
+[
+  {
+    "id": "css-tip1",
+    "title": "Master Flexbox and Grid",
+    "content": "Be able to build any layout using Flexbox and Grid without looking up syntax. Know when to use each: Flexbox for one-dimensional alignment, Grid for two-dimensional layouts. Practice building common patterns like navbars, card grids, and holy grail layouts.",
+    "category": "preparation"
+  },
+  {
+    "id": "css-tip2",
+    "title": "Explain Specificity Clearly",
+    "content": "Be ready to calculate specificity for any selector combination. Draw out the (ID, Class, Element) scoring system. This is the #1 debugging skill for CSS and interviewers love testing it.",
+    "category": "technical"
+  },
+  {
+    "id": "css-tip3",
+    "title": "Think Mobile-First",
+    "content": "Always start with mobile styles and add complexity with min-width media queries. Mention fluid typography (clamp()), responsive images, and container queries. This shows real-world production thinking.",
+    "category": "problem-solving"
+  },
+  {
+    "id": "css-tip4",
+    "title": "Know Performance Implications",
+    "content": "Animate only transform and opacity for smooth 60fps animations. Avoid animating width, height, top, or left. Understand reflow vs repaint and how to minimize layout thrashing.",
+    "category": "technical"
+  },
+  {
+    "id": "css-tip5",
+    "title": "Use Modern CSS Confidently",
+    "content": "Mention CSS custom properties, container queries, :has(), and CSS nesting in interviews. Knowing modern features shows you stay current and can write cleaner, more maintainable stylesheets.",
+    "category": "communication"
+  }
+]

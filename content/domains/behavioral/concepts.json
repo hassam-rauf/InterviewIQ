@@ -1,0 +1,82 @@
+[
+  {
+    "id": "beh-star-method",
+    "title": "STAR Method",
+    "explanation": "The STAR method is a structured approach for answering behavioral questions: Situation (context and background), Task (your responsibility), Action (what you specifically did), Result (measurable outcome). Using STAR ensures complete, focused answers that highlight your contributions.",
+    "code_example": "Question: Tell me about a time you resolved a conflict.\n\nS: Our team disagreed on the database choice for a new microservice.\n   Two seniors wanted PostgreSQL, one wanted MongoDB.\nT: As tech lead, I needed to facilitate a decision without\n   creating resentment.\nA: I organized a 1-hour evaluation session where each person\n   presented their case with specific criteria (consistency,\n   scale, team expertise). I created a scoring matrix.\nR: We chose PostgreSQL (scored higher on 3/5 criteria).\n   The MongoDB advocate felt heard and supported the decision.\n   Project launched on time with zero database issues.",
+    "interview_relevance": "STAR is the foundation of behavioral interviews. Practice structuring every answer this way. Interviewers specifically look for all four components — missing any one weakens your answer.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "beh-leadership",
+    "title": "Leadership and Influence",
+    "explanation": "Leadership questions assess your ability to guide teams, make decisions, and influence without authority. Key themes: taking ownership beyond your role, mentoring others, driving consensus, making tough calls, and leading through ambiguity. You don't need a 'leader' title to demonstrate leadership.",
+    "code_example": "Common Questions:\n- Tell me about a time you led a project.\n- Describe a situation where you influenced without authority.\n- How did you handle a disagreement with your manager?\n\nStrong Answer Themes:\n- Took initiative when no one else would\n- Built consensus through data and communication\n- Made a tough decision and owned the outcome\n- Mentored a struggling team member to success",
+    "interview_relevance": "Amazon's Leadership Principles, Google's Googleyness, and Meta's culture questions all test leadership. Prepare 3-4 stories showing leadership in different contexts.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "beh-conflict",
+    "title": "Conflict Resolution",
+    "explanation": "Conflict questions test emotional intelligence, communication skills, and professionalism. Interviewers want to see that you address conflict directly but respectfully, seek to understand the other perspective, focus on the problem (not the person), and reach a constructive resolution.",
+    "code_example": "Framework for Conflict Stories:\n1. Acknowledge the disagreement honestly\n2. Show you listened to the other side\n3. Explain how you found common ground\n4. Describe the resolution and what you learned\n\nRed Flags (avoid these):\n- Blaming others entirely\n- Saying 'I just avoided the person'\n- Escalating to management as first step\n- Not showing empathy for the other perspective",
+    "interview_relevance": "Conflict questions appear in every behavioral round. Prepare stories about technical disagreements, priority conflicts, and interpersonal challenges. Always end with a positive resolution.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "beh-failure",
+    "title": "Handling Failure and Mistakes",
+    "explanation": "Failure questions assess self-awareness, accountability, and growth mindset. The best answers show: you took responsibility (didn't blame others), analyzed what went wrong, took specific corrective action, and applied lessons to prevent recurrence. Vulnerability and honesty are strengths here.",
+    "code_example": "Question: Tell me about a time you failed.\n\nWeak Answer: 'I worked too hard and burned out.'\n(Not a real failure — disguised humble brag)\n\nStrong Answer:\nS: I pushed a feature to production without adequate testing.\nT: The feature caused a 2-hour outage for 10K users.\nA: I immediately rolled back, communicated with customers,\n   and did a thorough post-mortem. I then established a\n   mandatory pre-deploy checklist and staging environment.\nR: Zero production incidents in the 6 months after.\n   The checklist became a team standard.",
+    "interview_relevance": "Everyone fails — interviewers want to see how you respond. Pick a genuine failure (not a humble brag), show accountability, and emphasize the lesson and improvement.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "beh-teamwork",
+    "title": "Teamwork and Collaboration",
+    "explanation": "Teamwork questions assess how you work with others, contribute to team success, and handle diverse working styles. Strong answers show: helping teammates succeed, adapting your communication style, sharing credit, resolving blockers for others, and putting team goals above personal preferences.",
+    "code_example": "Common Questions:\n- How do you handle working with difficult teammates?\n- Describe a time you helped a struggling colleague.\n- Tell me about a successful team project.\n\nStrong Themes:\n- Proactively offered help when a teammate was stuck\n- Adapted communication for different audiences\n- Facilitated knowledge sharing (documentation, pairing)\n- Celebrated team wins, not just personal achievements",
+    "interview_relevance": "Every company values collaboration. Prepare stories showing cross-functional teamwork, helping others, and situations where you prioritized team success over individual recognition.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "beh-ambiguity",
+    "title": "Dealing with Ambiguity",
+    "explanation": "Ambiguity questions test your ability to make progress without complete information. Key behaviors: breaking down unclear problems, identifying what you can control, making reasonable assumptions (and validating them), seeking just enough input to move forward, and adjusting course as you learn more.",
+    "code_example": "Question: How do you handle unclear requirements?\n\nApproach:\n1. Identify what IS known and what IS NOT\n2. Make explicit assumptions and document them\n3. Build a minimal version to validate assumptions\n4. Get feedback early rather than waiting for perfection\n5. Iterate based on what you learn\n\nExample:\n'When requirements were vague, I created a simple prototype\nin 2 days, showed stakeholders, and refined based on their\nfeedback. This was faster than waiting for a complete spec\nthat might never come.'",
+    "interview_relevance": "Big tech companies operate in ambiguity. Amazon explicitly tests 'Bias for Action.' Show that you can make progress without perfect information while managing risk.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "beh-customer-focus",
+    "title": "Customer Obsession",
+    "explanation": "Customer focus questions assess whether you prioritize user needs in your decisions. This includes: gathering user feedback, making data-driven decisions about features, advocating for user experience, and balancing business needs with customer impact. At Amazon, this is Leadership Principle #1.",
+    "code_example": "Question: How do you prioritize features?\n\nStrong Answer Pattern:\n'I look at three factors:\n1. Customer impact — how many users benefit and how much?\n2. Data — what do metrics/feedback tell us?\n3. Effort — what's the implementation cost?\n\nExample: Users complained about slow search. Analytics showed\n40% of users used search daily. I prioritized search performance\nover a new feature because improving search helped more users\nmore significantly.'",
+    "interview_relevance": "Customer obsession is tested at Amazon (LP #1), Google, and most companies. Prepare stories where you advocated for users, used data to inform decisions, or went above and beyond for customer satisfaction.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "beh-time-management",
+    "title": "Prioritization and Time Management",
+    "explanation": "These questions test how you handle competing priorities, tight deadlines, and resource constraints. Key frameworks: Eisenhower Matrix (urgent vs important), impact vs effort prioritization, saying no to low-priority work, and communicating trade-offs to stakeholders.",
+    "code_example": "Question: How do you handle multiple urgent tasks?\n\nFramework:\n1. List all tasks with deadlines and dependencies\n2. Identify true urgency vs perceived urgency\n3. Communicate: 'I can do A and B by Friday, or all three by\n   next Wednesday. Which would you prefer?'\n4. Focus on one task at a time (context switching is costly)\n5. Delegate or defer where possible\n\nKey Principle:\n'I distinguish between urgent and important.\nI focus on important tasks and communicate\ntradeoffs for urgent-but-less-important ones.'",
+    "interview_relevance": "Every role requires prioritization. Show that you make deliberate choices, communicate trade-offs, and don't just 'work harder' — you work smarter. Include concrete examples.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "beh-growth",
+    "title": "Continuous Learning and Growth",
+    "explanation": "Growth questions assess whether you actively develop your skills, seek feedback, and adapt to new technologies. Strong answers show: specific learning habits, seeking constructive criticism, applying feedback, learning from mistakes, and staying current in your field.",
+    "code_example": "Question: How do you stay current with technology?\n\nStrong Answer Elements:\n- Specific learning habits (not generic 'I read blogs')\n- Applied learning (built a project with new tech)\n- Sought feedback and acted on it\n- Taught others what you learned\n\nExample:\n'I noticed our team lacked TypeScript skills. I took a course,\nbuilt a side project, then ran a lunch-and-learn session.\nI also asked my tech lead for honest feedback on my code\nand specifically worked on the areas they flagged.'",
+    "interview_relevance": "Companies want engineers who grow. Google's 'Learn and Be Curious' and Amazon's 'Learn and Be Curious' explicitly test this. Show a pattern of deliberate growth, not just passive experience accumulation.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "beh-company-research",
+    "title": "Company-Specific Preparation",
+    "explanation": "Each company has unique values that shape behavioral questions. Amazon uses Leadership Principles (Customer Obsession, Ownership, Bias for Action). Google focuses on Googleyness (cognitive ability, role-related knowledge, leadership, collaboration). Meta values Move Fast, Be Bold, Focus on Impact. Tailor your stories to the company's values.",
+    "code_example": "Amazon Leadership Principles (top tested):\n  Customer Obsession, Ownership, Bias for Action,\n  Dive Deep, Deliver Results\n\nGoogle Googleyness:\n  Cognitive ability, comfort with ambiguity,\n  collaboration, bringing something extra\n\nMeta Core Values:\n  Move Fast, Be Bold, Focus on Impact,\n  Be Open, Build Social Value\n\nPreparation:\n  1. Map each company value to a personal story\n  2. Prepare 8-10 diverse STAR stories\n  3. Practice saying each story in under 2 minutes",
+    "interview_relevance": "Tailoring answers to company values dramatically improves performance. Research the specific company before your interview and explicitly connect your stories to their values.",
+    "difficulty": "medium"
+  }
+]

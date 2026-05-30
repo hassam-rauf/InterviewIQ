@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ts-type-system",
+    "title": "Type System Basics",
+    "explanation": "TypeScript adds static types to JavaScript. Basic types include string, number, boolean, null, undefined, and any. Type annotations declare expected types for variables, parameters, and return values. TypeScript performs compile-time type checking to catch errors before runtime.",
+    "code_example": "let name: string = 'Alice';\nlet age: number = 30;\nlet active: boolean = true;\n\nfunction greet(name: string, age: number): string {\n  return `Hello ${name}, age ${age}`;\n}\n\n// Type inference — TypeScript infers the type\nlet count = 0;  // inferred as number",
+    "interview_relevance": "Type basics are the starting point for any TypeScript interview. Know the difference between type annotations and type inference, and when each is preferred.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "ts-interfaces-types",
+    "title": "Interfaces vs Type Aliases",
+    "explanation": "Interfaces define object shapes and can be extended (interface A extends B). Type aliases can represent any type (unions, primitives, tuples) and use intersections (&). Interfaces support declaration merging; types don't. Both are used to define contracts for data structures.",
+    "code_example": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\ninterface Admin extends User {\n  permissions: string[];\n}\n\ntype Status = 'active' | 'inactive' | 'banned';\ntype ApiResponse<T> = { data: T; error: string | null };",
+    "interview_relevance": "Knowing when to use interface vs type is commonly asked. Interface for object shapes that might be extended; type for unions, tuples, and complex type compositions.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "ts-generics",
+    "title": "Generics",
+    "explanation": "Generics allow writing reusable code that works with multiple types while maintaining type safety. They use type parameters (<T>) that are specified when the function/class/type is used. Constraints (extends) limit what types are acceptable.",
+    "code_example": "function first<T>(arr: T[]): T | undefined {\n  return arr[0];\n}\n\nfirst<string>(['a', 'b']); // string\nfirst([1, 2, 3]);          // number (inferred)\n\n// Constrained generic\nfunction getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\ngetProperty({ name: 'Alice' }, 'name'); // string",
+    "interview_relevance": "Generics are the most important advanced TypeScript concept. Be ready to write generic functions, explain constraints, and understand how generics enable type-safe reusable code.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "ts-utility-types",
+    "title": "Utility Types",
+    "explanation": "TypeScript provides built-in utility types for common transformations: Partial<T> makes all properties optional, Required<T> makes all required, Pick<T, K> selects specific properties, Omit<T, K> excludes properties, Record<K, V> creates key-value maps, and Readonly<T> prevents mutation.",
+    "code_example": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  avatar?: string;\n}\n\ntype UpdateUser = Partial<User>;          // All optional\ntype UserPreview = Pick<User, 'id' | 'name'>;\ntype CreateUser = Omit<User, 'id'>;       // No id (auto-generated)\ntype UserMap = Record<string, User>;       // { [key: string]: User }",
+    "interview_relevance": "Utility types show practical TypeScript knowledge. Know Partial, Required, Pick, Omit, Record, Readonly, ReturnType, and Parameters. Be ready to explain when to use each.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "ts-unions-narrowing",
+    "title": "Union Types and Type Narrowing",
+    "explanation": "Union types (A | B) represent values that could be one of several types. Type narrowing uses control flow (typeof, instanceof, in, discriminated unions) to determine the specific type within a branch. TypeScript's control flow analysis automatically narrows types after checks.",
+    "code_example": "type Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'square'; side: number };\n\nfunction area(shape: Shape): number {\n  switch (shape.kind) {\n    case 'circle': return Math.PI * shape.radius ** 2;\n    case 'square': return shape.side ** 2;\n  }\n}\n\n// typeof narrowing\nfunction double(x: string | number) {\n  if (typeof x === 'string') return x.repeat(2);\n  return x * 2;\n}",
+    "interview_relevance": "Discriminated unions and type narrowing are heavily tested. They demonstrate understanding of TypeScript's type system and ability to write type-safe code without 'any'.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "ts-mapped-types",
+    "title": "Mapped Types",
+    "explanation": "Mapped types create new types by transforming properties of existing types. They iterate over keys using 'in keyof' syntax. Combined with template literal types and conditional types, they enable powerful type-level programming.",
+    "code_example": "type Readonly<T> = {\n  readonly [K in keyof T]: T[K];\n};\n\ntype Optional<T> = {\n  [K in keyof T]?: T[K];\n};\n\n// Make specific properties nullable\ntype Nullable<T, K extends keyof T> = {\n  [P in keyof T]: P extends K ? T[P] | null : T[P];\n};",
+    "interview_relevance": "Mapped types demonstrate advanced TypeScript proficiency. Be ready to build custom utility types using mapped types and explain how built-in utilities like Partial are implemented.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "ts-conditional-types",
+    "title": "Conditional Types",
+    "explanation": "Conditional types select one of two types based on a condition: T extends U ? X : Y. Combined with infer keyword, they can extract types from other types. Distributive conditional types automatically map over unions.",
+    "code_example": "type IsString<T> = T extends string ? true : false;\ntype A = IsString<'hello'>; // true\ntype B = IsString<42>;      // false\n\n// Extract return type\ntype ReturnOf<T> = T extends (...args: any[]) => infer R ? R : never;\ntype Result = ReturnOf<() => string>; // string\n\n// Extract array element type\ntype ElementOf<T> = T extends (infer E)[] ? E : T;",
+    "interview_relevance": "Conditional types are senior-level TypeScript. Know the infer keyword, distributive behavior over unions, and how to use them to build type-level logic.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "ts-enums-const",
+    "title": "Enums and Const Assertions",
+    "explanation": "TypeScript enums define named constants. Numeric enums auto-increment, string enums require explicit values. 'as const' assertions create readonly literal types, often preferred over enums for tree-shaking and type narrowing. Const enums are inlined at compile time.",
+    "code_example": "enum Direction {\n  Up = 'UP',\n  Down = 'DOWN',\n  Left = 'LEFT',\n  Right = 'RIGHT',\n}\n\n// 'as const' alternative (often preferred)\nconst DIRECTIONS = {\n  Up: 'UP',\n  Down: 'DOWN',\n} as const;\n\ntype Direction2 = typeof DIRECTIONS[keyof typeof DIRECTIONS]; // 'UP' | 'DOWN'",
+    "interview_relevance": "Know the trade-offs between enums, const enums, and 'as const' objects. Many teams prefer 'as const' for better tree-shaking and simpler JavaScript output.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "ts-type-guards",
+    "title": "Type Guards",
+    "explanation": "Type guards are runtime checks that narrow types in TypeScript. Built-in guards include typeof, instanceof, and 'in'. Custom type guards use the 'is' return type to define user-defined narrowing logic that TypeScript can't infer automatically.",
+    "code_example": "interface Cat { meow(): void; }\ninterface Dog { bark(): void; }\n\n// Custom type guard\nfunction isCat(animal: Cat | Dog): animal is Cat {\n  return 'meow' in animal;\n}\n\nfunction handleAnimal(animal: Cat | Dog) {\n  if (isCat(animal)) {\n    animal.meow(); // TypeScript knows it's Cat\n  } else {\n    animal.bark(); // TypeScript knows it's Dog\n  }\n}",
+    "interview_relevance": "Custom type guards are tested at mid-senior level. Know how to write 'is' type predicates, when to use assertion functions, and how guards interact with control flow.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "ts-declaration-files",
+    "title": "Declaration Files and Module Types",
+    "explanation": "Declaration files (.d.ts) describe the shape of JavaScript libraries for TypeScript. @types packages (DefinitelyTyped) provide declarations for popular libraries. Module augmentation extends existing types, and ambient declarations (declare) describe global values.",
+    "code_example": "// custom.d.ts — declare types for a JS library\ndeclare module 'my-library' {\n  export function parse(input: string): Record<string, unknown>;\n  export class Client {\n    constructor(apiKey: string);\n    fetch<T>(url: string): Promise<T>;\n  }\n}\n\n// Module augmentation\ndeclare module 'express' {\n  interface Request {\n    userId?: string;\n  }\n}",
+    "interview_relevance": "Understanding .d.ts files and @types shows production TypeScript experience. Know how to create declarations for untyped libraries and how module augmentation works.",
+    "difficulty": "medium"
+  }
+]

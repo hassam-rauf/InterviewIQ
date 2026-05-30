@@ -1,0 +1,182 @@
+[
+  {
+    "id": "react-q1",
+    "text": "What does useState return?",
+    "options": ["A single value", "An object with get and set methods", "An array with the current state and a setter function", "A promise that resolves to the state"],
+    "correct_answer": 2,
+    "explanation": "useState returns an array with two elements: the current state value and a function to update it. Array destructuring is used: const [value, setValue] = useState(initial).",
+    "difficulty": "easy",
+    "sub_skill": "react.hooks"
+  },
+  {
+    "id": "react-q2",
+    "text": "When does useEffect with an empty dependency array run?",
+    "options": ["On every render", "Only on mount and unmount", "Never", "On every state change"],
+    "correct_answer": 1,
+    "explanation": "An empty dependency array [] means the effect runs once after the initial render (mount) and the cleanup runs on unmount. It's equivalent to componentDidMount + componentWillUnmount.",
+    "difficulty": "easy",
+    "sub_skill": "react.useEffect"
+  },
+  {
+    "id": "react-q3",
+    "text": "Why should you NOT use array index as a key in React lists?",
+    "options": ["It causes syntax errors", "It's slower than using IDs", "It can cause incorrect component reuse and state bugs when items are reordered or removed", "React doesn't support numeric keys"],
+    "correct_answer": 2,
+    "explanation": "When items are added, removed, or reordered, index-based keys cause React to incorrectly reuse component instances, leading to state bugs and rendering issues.",
+    "difficulty": "medium",
+    "sub_skill": "react.reconciliation"
+  },
+  {
+    "id": "react-q4",
+    "text": "What is the purpose of React.memo?",
+    "options": ["To memoize state values", "To prevent re-rendering when props haven't changed", "To memorize user interactions", "To cache API responses"],
+    "correct_answer": 1,
+    "explanation": "React.memo is a higher-order component that skips re-rendering if the component's props haven't changed (shallow comparison). It's a performance optimization.",
+    "difficulty": "medium",
+    "sub_skill": "react.performance"
+  },
+  {
+    "id": "react-q5",
+    "text": "What is the difference between useCallback and useMemo?",
+    "options": ["They are identical", "useCallback memoizes functions, useMemo memoizes computed values", "useMemo is for async, useCallback is for sync", "useCallback is for classes, useMemo is for hooks"],
+    "correct_answer": 1,
+    "explanation": "useCallback(fn, deps) returns a memoized function. useMemo(() => value, deps) returns a memoized value. useCallback(fn, deps) is equivalent to useMemo(() => fn, deps).",
+    "difficulty": "medium",
+    "sub_skill": "react.performance"
+  },
+  {
+    "id": "react-q6",
+    "text": "How does Context API affect performance?",
+    "options": ["It has no performance impact", "All consumers re-render when the context value changes", "Only the Provider re-renders", "It's faster than props"],
+    "correct_answer": 1,
+    "explanation": "When a Context value changes, ALL components that consume that context re-render, even if they only use a small part of the value. This is why you should split contexts or use state management libraries for frequently changing values.",
+    "difficulty": "medium",
+    "sub_skill": "react.context"
+  },
+  {
+    "id": "react-q7",
+    "text": "What is a controlled component in React?",
+    "options": ["A component wrapped in an error boundary", "A form element whose value is controlled by React state", "A component that controls its children", "A component with access control"],
+    "correct_answer": 1,
+    "explanation": "In a controlled component, form data is handled by React state. The input value is set by state and onChange updates the state. This gives React full control over the form data.",
+    "difficulty": "easy",
+    "sub_skill": "react.forms"
+  },
+  {
+    "id": "react-q8",
+    "text": "What does useRef do?",
+    "options": ["Creates a reactive state variable", "Creates a mutable reference that persists across renders without causing re-renders", "References another component", "Creates a ref to the parent component"],
+    "correct_answer": 1,
+    "explanation": "useRef returns a mutable object { current: value } that persists across renders. Changing .current does NOT trigger a re-render. Used for DOM access and storing mutable values.",
+    "difficulty": "easy",
+    "sub_skill": "react.hooks"
+  },
+  {
+    "id": "react-q9",
+    "text": "What are React Server Components?",
+    "options": ["Components that run on the server and send HTML", "Components rendered on the server that send serialized output, reducing client bundle size", "Server-side rendered components using getServerSideProps", "API route handlers"],
+    "correct_answer": 1,
+    "explanation": "React Server Components render on the server and stream serialized output to the client. They can access databases directly, reduce bundle size, and cannot use hooks or browser APIs.",
+    "difficulty": "hard",
+    "sub_skill": "react.server-components"
+  },
+  {
+    "id": "react-q10",
+    "text": "How do you handle errors in React component trees?",
+    "options": ["try/catch in JSX", "Error boundaries (class components with componentDidCatch)", "useError hook", "window.onerror"],
+    "correct_answer": 1,
+    "explanation": "Error boundaries are class components that catch JavaScript errors in their child tree using componentDidCatch and getDerivedStateFromError. There's no hook equivalent yet.",
+    "difficulty": "medium",
+    "sub_skill": "react.error-handling"
+  },
+  {
+    "id": "react-q11",
+    "text": "What triggers a re-render in React?",
+    "options": ["Only state changes", "State changes, prop changes, or parent re-renders", "Only when forceUpdate is called", "DOM mutations"],
+    "correct_answer": 1,
+    "explanation": "A component re-renders when: its state changes (setState), its parent re-renders (passing new props or not), or context it consumes changes. React.memo can prevent unnecessary prop-based re-renders.",
+    "difficulty": "medium",
+    "sub_skill": "react.rendering"
+  },
+  {
+    "id": "react-q12",
+    "text": "What is the purpose of React fragments (<>...</>)?",
+    "options": ["To improve performance", "To group elements without adding extra DOM nodes", "To create portals", "To fragment the virtual DOM"],
+    "correct_answer": 1,
+    "explanation": "Fragments let you group multiple elements without adding an extra wrapper <div> to the DOM. <React.Fragment> supports key prop; shorthand <></> does not.",
+    "difficulty": "easy",
+    "sub_skill": "react.jsx"
+  },
+  {
+    "id": "react-q13",
+    "text": "What is the difference between useEffect and useLayoutEffect?",
+    "options": ["No difference", "useLayoutEffect runs synchronously after DOM mutations but before browser paint", "useEffect runs before render, useLayoutEffect after", "useLayoutEffect is for CSS layout"],
+    "correct_answer": 1,
+    "explanation": "useLayoutEffect fires synchronously after DOM mutations but before the browser paints. Use it for DOM measurements or mutations that must happen before the user sees the update.",
+    "difficulty": "hard",
+    "sub_skill": "react.hooks"
+  },
+  {
+    "id": "react-q14",
+    "text": "What is prop drilling and how do you solve it?",
+    "options": ["A performance optimization technique", "Passing props through many layers of components; solved with Context API or state management", "A way to validate props", "Drilling into component internals"],
+    "correct_answer": 1,
+    "explanation": "Prop drilling is passing data through intermediate components that don't need it. Solutions include Context API, state management libraries (Redux, Zustand), or component composition.",
+    "difficulty": "easy",
+    "sub_skill": "react.patterns"
+  },
+  {
+    "id": "react-q15",
+    "text": "What is the purpose of the useReducer hook?",
+    "options": ["To reduce bundle size", "To manage complex state logic with a reducer function", "To reduce re-renders", "To reduce component nesting"],
+    "correct_answer": 1,
+    "explanation": "useReducer is an alternative to useState for complex state logic. It accepts a reducer function (state, action) => newState and is useful when state depends on previous state or has multiple sub-values.",
+    "difficulty": "medium",
+    "sub_skill": "react.hooks"
+  },
+  {
+    "id": "react-q16",
+    "text": "What is React's StrictMode?",
+    "options": ["Enforces TypeScript strict mode", "A development tool that highlights potential problems by double-invoking renders and effects", "Prevents state mutations", "Disables error boundaries"],
+    "correct_answer": 1,
+    "explanation": "StrictMode is a development-only wrapper that intentionally double-invokes render, effects, and other functions to detect side effects and deprecated API usage.",
+    "difficulty": "medium",
+    "sub_skill": "react.fundamentals"
+  },
+  {
+    "id": "react-q17",
+    "text": "How do you share stateful logic between components?",
+    "options": ["Copy-paste the code", "Use custom hooks", "Use global variables", "Use class inheritance"],
+    "correct_answer": 1,
+    "explanation": "Custom hooks (functions starting with 'use') encapsulate and share stateful logic between components. They replace older patterns like render props and higher-order components.",
+    "difficulty": "easy",
+    "sub_skill": "react.custom-hooks"
+  },
+  {
+    "id": "react-q18",
+    "text": "What is the Suspense component used for?",
+    "options": ["Error handling", "Showing a fallback UI while async content loads", "Suspending component rendering permanently", "Managing animations"],
+    "correct_answer": 1,
+    "explanation": "Suspense shows a fallback (like a loading spinner) while its children are loading. It works with React.lazy for code splitting and with data fetching in React 18+ and Server Components.",
+    "difficulty": "medium",
+    "sub_skill": "react.suspense"
+  },
+  {
+    "id": "react-q19",
+    "text": "What is the difference between state and props?",
+    "options": ["They are the same thing", "State is internal and mutable; props are passed from parent and read-only", "Props are mutable; state is immutable", "State is for classes; props are for functions"],
+    "correct_answer": 1,
+    "explanation": "State is internal data managed within a component (mutable via setState). Props are data passed from parent to child (read-only in the child). Both trigger re-renders when changed.",
+    "difficulty": "easy",
+    "sub_skill": "react.fundamentals"
+  },
+  {
+    "id": "react-q20",
+    "text": "What is React's reconciliation algorithm?",
+    "options": ["A sorting algorithm for components", "The diffing algorithm that compares virtual DOM trees to determine minimal DOM updates", "A conflict resolution system for state", "A build optimization"],
+    "correct_answer": 1,
+    "explanation": "Reconciliation is React's O(n) diffing algorithm that compares two virtual DOM trees. It uses heuristics: different element types produce different trees, and keys identify stable elements in lists.",
+    "difficulty": "hard",
+    "sub_skill": "react.virtual-dom"
+  }
+]

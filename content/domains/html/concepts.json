@@ -1,0 +1,82 @@
+[
+  {
+    "id": "html-semantic",
+    "title": "Semantic HTML",
+    "explanation": "Semantic HTML uses meaningful tags like <header>, <nav>, <main>, <article>, <section>, and <footer> instead of generic <div> elements. These tags convey the purpose of the content to browsers, screen readers, and search engines, improving accessibility and SEO.",
+    "code_example": "<header>\n  <nav>\n    <ul><li><a href=\"/\">Home</a></li></ul>\n  </nav>\n</header>\n<main>\n  <article>\n    <h1>Blog Post Title</h1>\n    <p>Content here...</p>\n  </article>\n</main>\n<footer>Copyright 2024</footer>",
+    "interview_relevance": "Semantic HTML is frequently asked about in frontend interviews. It demonstrates understanding of web standards, accessibility (a11y), and SEO best practices.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "html-forms",
+    "title": "HTML Forms and Validation",
+    "explanation": "HTML forms collect user input using elements like <input>, <select>, <textarea>, and <button>. Built-in validation attributes (required, pattern, min, max, type) provide client-side validation without JavaScript. The <form> element handles submission via action and method attributes.",
+    "code_example": "<form action=\"/submit\" method=\"POST\">\n  <label for=\"email\">Email:</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n  <label for=\"age\">Age:</label>\n  <input type=\"number\" id=\"age\" name=\"age\" min=\"18\" max=\"120\">\n  <button type=\"submit\">Submit</button>\n</form>",
+    "interview_relevance": "Form handling is fundamental to web development. Interviewers test knowledge of form attributes, input types, validation, and accessibility of form elements.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "html-accessibility",
+    "title": "Accessibility (a11y)",
+    "explanation": "Web accessibility ensures websites are usable by everyone, including people with disabilities. Key practices include ARIA attributes (aria-label, aria-describedby, role), proper heading hierarchy, alt text for images, keyboard navigation support, and sufficient color contrast.",
+    "code_example": "<button aria-label=\"Close dialog\" aria-describedby=\"close-desc\">\n  <span aria-hidden=\"true\">&times;</span>\n</button>\n<p id=\"close-desc\" class=\"sr-only\">Closes the current dialog window</p>\n\n<img src=\"chart.png\" alt=\"Sales increased 40% in Q3 2024\">",
+    "interview_relevance": "Accessibility is increasingly important in interviews, especially at large companies. WCAG compliance knowledge and ARIA usage demonstrate senior-level awareness.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "html-meta-seo",
+    "title": "Meta Tags and SEO",
+    "explanation": "Meta tags in the <head> section provide metadata about the HTML document. Key meta tags include charset, viewport (for responsive design), description (for SEO), Open Graph tags (for social sharing), and robots directives. Proper meta tags improve search engine rankings and social media previews.",
+    "code_example": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Learn HTML interview tips\">\n  <meta property=\"og:title\" content=\"HTML Guide\">\n  <meta property=\"og:image\" content=\"/preview.png\">\n  <title>HTML Interview Guide</title>\n</head>",
+    "interview_relevance": "SEO and meta tags show understanding of how web pages interact with search engines and social platforms. Common in frontend and full-stack interviews.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "html-storage",
+    "title": "Web Storage APIs",
+    "explanation": "The Web Storage API provides mechanisms for storing key-value pairs in the browser. localStorage persists data with no expiration, while sessionStorage clears when the tab closes. Both store strings only (use JSON.stringify/parse for objects). Cookies are an older alternative with server-side access and size limitations.",
+    "code_example": "// localStorage — persists across sessions\nlocalStorage.setItem('theme', 'dark');\nconst theme = localStorage.getItem('theme');\n\n// sessionStorage — cleared on tab close\nsessionStorage.setItem('tempData', JSON.stringify({id: 1}));\n\n// Cookie\ndocument.cookie = 'user=john; max-age=3600; path=/';",
+    "interview_relevance": "Understanding storage options is essential for frontend roles. Interviewers test when to use localStorage vs sessionStorage vs cookies and their security implications.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "html-dom",
+    "title": "DOM (Document Object Model)",
+    "explanation": "The DOM is a tree-structured representation of an HTML document that browsers create. JavaScript interacts with the DOM to dynamically modify content, structure, and styles. Key concepts include node types, DOM traversal, element selection (querySelector, getElementById), and DOM manipulation (createElement, appendChild, removeChild).",
+    "code_example": "// Select elements\nconst heading = document.querySelector('h1');\nconst items = document.querySelectorAll('.item');\n\n// Create and append\nconst newDiv = document.createElement('div');\nnewDiv.textContent = 'Hello';\nnewDiv.classList.add('greeting');\ndocument.body.appendChild(newDiv);",
+    "interview_relevance": "DOM manipulation is a core skill tested in JavaScript interviews. Understanding the DOM tree, event handling, and efficient DOM updates is critical.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "html-events",
+    "title": "Event Handling and Propagation",
+    "explanation": "DOM events follow a propagation model with three phases: capturing (top-down), target, and bubbling (bottom-up). Event delegation leverages bubbling by attaching a single listener to a parent element instead of multiple listeners on children. Key methods include addEventListener, stopPropagation, and preventDefault.",
+    "code_example": "// Event delegation\ndocument.querySelector('ul').addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log('Clicked:', e.target.textContent);\n  }\n});\n\n// Prevent default form submission\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  // Custom handling\n});",
+    "interview_relevance": "Event propagation and delegation are frequently tested. Understanding capture vs bubble phase, stopPropagation vs preventDefault shows depth of knowledge.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "html-media",
+    "title": "HTML5 Media Elements",
+    "explanation": "HTML5 introduced native <audio> and <video> elements with built-in controls, eliminating the need for plugins like Flash. The <source> element provides multiple formats for browser compatibility. The <picture> element with <source> enables responsive images with different sizes and formats (WebP, AVIF).",
+    "code_example": "<video controls width=\"640\" poster=\"thumb.jpg\">\n  <source src=\"video.mp4\" type=\"video/mp4\">\n  <source src=\"video.webm\" type=\"video/webm\">\n  Your browser doesn't support video.\n</video>\n\n<picture>\n  <source srcset=\"image.avif\" type=\"image/avif\">\n  <source srcset=\"image.webp\" type=\"image/webp\">\n  <img src=\"image.jpg\" alt=\"Fallback\">\n</picture>",
+    "interview_relevance": "Media handling shows knowledge of modern HTML5 capabilities. Questions about responsive images and performance optimization are common.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "html-canvas-svg",
+    "title": "Canvas and SVG",
+    "explanation": "Canvas provides a pixel-based drawing surface controlled via JavaScript for dynamic graphics, games, and data visualization. SVG (Scalable Vector Graphics) uses XML-based markup for resolution-independent vector graphics. Canvas is better for complex animations; SVG is better for icons, logos, and interactive graphics.",
+    "code_example": "<!-- Canvas -->\n<canvas id=\"myCanvas\" width=\"400\" height=\"200\"></canvas>\n<script>\n  const ctx = document.getElementById('myCanvas').getContext('2d');\n  ctx.fillStyle = 'blue';\n  ctx.fillRect(10, 10, 100, 50);\n</script>\n\n<!-- SVG -->\n<svg width=\"100\" height=\"100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"red\" />\n</svg>",
+    "interview_relevance": "Understanding when to use Canvas vs SVG demonstrates knowledge of rendering approaches. Important for roles involving data visualization or graphics.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "html-web-apis",
+    "title": "Modern Web APIs",
+    "explanation": "Modern browsers provide powerful APIs beyond basic HTML: Fetch API for network requests, Geolocation for user location, Intersection Observer for visibility detection, Web Workers for background threads, and Service Workers for offline capability and push notifications.",
+    "code_example": "// Intersection Observer — lazy loading\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      entry.target.src = entry.target.dataset.src;\n      observer.unobserve(entry.target);\n    }\n  });\n});\ndocument.querySelectorAll('img[data-src]').forEach(img => observer.observe(img));",
+    "interview_relevance": "Knowledge of modern Web APIs shows awareness of browser capabilities. Intersection Observer and Service Workers are popular interview topics for senior roles.",
+    "difficulty": "hard"
+  }
+]
